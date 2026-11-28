@@ -45,6 +45,7 @@ export default function Auth({ mode }) {
         <label>Email or phone number<input name="login" required autoComplete="username" /></label>
         <label>Password<input name="password" type="password" required minLength={8} maxLength={72} autoComplete={isSignup ? "new-password" : "current-password"} /></label>
 
+        {!isSignup && <p><Link className="verified" to="/forgot-password">Forgot password?</Link></p>}
         {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn" type="submit" disabled={busy}>
           {busy ? "Please wait…" : isSignup ? "Create account" : "Log in"}

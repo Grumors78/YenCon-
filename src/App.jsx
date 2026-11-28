@@ -7,6 +7,8 @@ import Auth from "./pages/Auth.jsx";
 import Saved from "./pages/Saved.jsx";
 import Account from "./pages/Account.jsx";
 import AccountPassword from "./pages/AccountPassword.jsx";
+import ForgotPassword from "./pages/ForgotPassword.jsx";
+import ResetPassword from "./pages/ResetPassword.jsx";
 import DashboardLayout from "./pages/DashboardLayout.jsx";
 import DashOverview from "./pages/DashOverview.jsx";
 import DashProducts from "./pages/DashProducts.jsx";
@@ -42,6 +44,8 @@ export default function App() {
         <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
         <Route path="/login" element={<Auth mode="login" />} />
         <Route path="/signup" element={<Auth mode="signup" />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
         <Route path="/dashboard" element={<RequireRole roles={["vendor"]}><DashboardLayout /></RequireRole>}>
           <Route index element={<DashOverview />} />
           <Route path="products" element={<DashProducts />} />
