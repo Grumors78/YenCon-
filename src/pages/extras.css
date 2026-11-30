@@ -39,3 +39,28 @@ a.chip { display: inline-block; }
 .menu a::after { content: "›"; color: var(--muted); font-size: 1.4rem; line-height: 1; }
 .menu a:hover, .menu button:hover { background: var(--paper); }
 .menu .danger { color: #b91c1c; }
+
+/* Bottom tab bar */
+body.has-tabbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
+.tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.tabbar ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 560px; margin: 0 auto; }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px 10px; font: 700 0.72rem var(--font-body); color: var(--muted); }
+.tabbar a img { width: 24px; height: 24px; }
+.tabbar a.active { color: var(--brand); box-shadow: inset 0 3px 0 var(--brand); }
+
+/* Categories, category and ads pages */
+.page-pad { padding-top: 20px; padding-bottom: 40px; }
+.page-pad > h1 { margin-bottom: 4px; }
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
+@media (min-width: 720px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
+.cat-tile { display: grid; justify-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 12px; font: 800 1rem var(--font-head); text-align: center; }
+.cat-tile:hover { border-color: var(--brand); }
+.cat-emoji { font-size: 2.2rem; line-height: 1; }
+.cat-img { width: 48px; height: 48px; object-fit: contain; }
+.cat-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.cat-head .cat-emoji { font-size: 1.8rem; }
+.toolbar-row { display: flex; gap: 10px; margin-bottom: 8px; }
+.toolbar-row select { padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); background: var(--card); color: var(--ink); }
+.tag.ad { background: #fef3c7; color: #92400e; }
+.ad-note { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 6px; }
+.ad-note h2 { font-size: 1.1rem; }

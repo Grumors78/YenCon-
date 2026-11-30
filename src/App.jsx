@@ -1,10 +1,14 @@
 import { Routes, Route, Link } from "react-router-dom";
 import Header from "./components/Header.jsx";
+import TabBar from "./components/TabBar.jsx";
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
 import Vendor from "./pages/Vendor.jsx";
 import Auth from "./pages/Auth.jsx";
 import Saved from "./pages/Saved.jsx";
+import Categories from "./pages/Categories.jsx";
+import Category from "./pages/Category.jsx";
+import Ads from "./pages/Ads.jsx";
 import Account from "./pages/Account.jsx";
 import AccountPassword from "./pages/AccountPassword.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
@@ -40,6 +44,9 @@ export default function App() {
         <Route path="/product/:id" element={<Product />} />
         <Route path="/vendor/:id" element={<Vendor />} />
         <Route path="/saved" element={<Saved />} />
+        <Route path="/categories" element={<Categories />} />
+        <Route path="/category/:name" element={<Category />} />
+        <Route path="/ads" element={<Ads />} />
         <Route path="/account" element={<Account />} />
         <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
         <Route path="/login" element={<Auth mode="login" />} />
@@ -55,6 +62,7 @@ export default function App() {
         </Route>
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <TabBar />
     </SavedProvider>
     </AuthProvider>
   );
