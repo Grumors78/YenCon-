@@ -6,7 +6,7 @@ const TABS = [
   { to: "/", label: "Home", icon: "home", end: true },
   { to: "/categories", label: "Categories", icon: "categories", also: "/category/" },
   { to: "/ads", label: "Ads", icon: "ads" },
-  { to: "/account", label: "Profile", icon: "profile" },
+  { to: "/sell", label: "Sell", icon: "sell" },
 ];
 
 // The bottom navigation bar, like most phone apps. The seller dashboard has its own bar, so it hides there.

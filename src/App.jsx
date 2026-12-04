@@ -9,6 +9,7 @@ import Saved from "./pages/Saved.jsx";
 import Categories from "./pages/Categories.jsx";
 import Category from "./pages/Category.jsx";
 import Ads from "./pages/Ads.jsx";
+import Sell from "./pages/Sell.jsx";
 import Account from "./pages/Account.jsx";
 import AccountPassword from "./pages/AccountPassword.jsx";
 import ForgotPassword from "./pages/ForgotPassword.jsx";
@@ -47,13 +48,14 @@ export default function App() {
         <Route path="/categories" element={<Categories />} />
         <Route path="/category/:name" element={<Category />} />
         <Route path="/ads" element={<Ads />} />
+        <Route path="/sell" element={<Sell />} />
         <Route path="/account" element={<Account />} />
         <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
         <Route path="/login" element={<Auth mode="login" />} />
         <Route path="/signup" element={<Auth mode="signup" />} />
         <Route path="/forgot-password" element={<ForgotPassword />} />
         <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/dashboard" element={<RequireRole roles={["vendor"]}><DashboardLayout /></RequireRole>}>
+        <Route path="/dashboard" element={<RequireRole roles={["vendor"]} fallback="/sell"><DashboardLayout /></RequireRole>}>
           <Route index element={<DashOverview />} />
           <Route path="products" element={<DashProducts />} />
           <Route path="products/new" element={<DashAddProduct />} />

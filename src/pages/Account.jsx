@@ -3,7 +3,7 @@ import Avatar from "../components/Avatar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useSaved } from "../context/SavedContext.jsx";
 
-const ROLES = { customer: "Buyer", vendor: "Seller", admin: "Admin" };
+const ROLES = { customer: "Member", vendor: "Seller", admin: "Admin" };
 
 // Opens when someone taps the profile picture in the header.
 export default function Account() {
@@ -30,7 +30,7 @@ export default function Account() {
         </div>
         <ul className="menu">
           <li><Link to="/saved">{savedLabel}</Link></li>
-          <li><Link to="/signup">Sell on Yen Con</Link></li>
+          <li><Link to="/sell">Sell on Yen Con</Link></li>
         </ul>
       </main>
     );
@@ -55,6 +55,15 @@ export default function Account() {
             <li><Link to="/dashboard/products/new">Add a product</Link></li>
             <li><Link to="/dashboard/products">My products</Link></li>
             <li><Link to="/dashboard/profile">Shop profile</Link></li>
+          </ul>
+        </>
+      )}
+
+      {user.role === "customer" && (
+        <>
+          <h2 className="menu-title">Sell</h2>
+          <ul className="menu">
+            <li><Link to="/sell">Start selling</Link></li>
           </ul>
         </>
       )}

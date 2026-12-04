@@ -31,6 +31,7 @@ export function AuthProvider({ children }) {
     loading,
     shopLogo,
     setShopLogo,
+    updateUser: (u) => setUser(u),
     login: async (login, password) => finish(await api("/auth/login", { method: "POST", body: { login, password } })),
     signup: async (fields) => finish(await api("/auth/signup", { method: "POST", body: fields })),
     changePassword: async (currentPassword, newPassword) =>

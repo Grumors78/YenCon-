@@ -1,12 +1,12 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Auth({ mode }) {
   const isSignup = mode === "signup";
   const navigate = useNavigate();
+  const { state } = useLocation();
   const { login, signup } = useAuth();
-  const [role, setRole] = useState("customer");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -17,9 +17,10 @@ export default function Auth({ mode }) {
     setBusy(true);
     try {
       const user = isSignup
-        ? await signup({ name: f.get("name"), login: f.get("login"), password: f.get("password"), role })
+        ? await signup({ name: f.get("name"), login: f.get("login"), password: f.get("password") })
         : await login(f.get("login"), f.get("password"));
-      navigate(user.role === "vendor" ? "/dashboard" : "/");
+      const from = typeof state?.from === "string" && /^\/(?!\/)/.test(state.from) ? state.from : null; // only paths inside this site
+      navigate(from || (user.role === "vendor" ? "/dashboard" : "/"));
     } catch (err) {
       setError(err.message);
       setBusy(false);
@@ -34,11 +35,6 @@ export default function Auth({ mode }) {
         {isSignup && (
           <>
             <label>Full name<input name="name" required minLength={2} maxLength={80} autoComplete="name" /></label>
-            <fieldset className="roles">
-              <legend>I want to</legend>
-              <label><input type="radio" name="role" checked={role === "customer"} onChange={() => setRole("customer")} /> Buy products</label>
-              <label><input type="radio" name="role" checked={role === "vendor"} onChange={() => setRole("vendor")} /> Sell products</label>
-            </fieldset>
           </>
         )}
 
@@ -52,7 +48,7 @@ export default function Auth({ mode }) {
         </button>
         <p>
           {isSignup ? "Already have an account? " : "New to Yen Con? "}
-          <Link className="verified" to={isSignup ? "/login" : "/signup"}>{isSignup ? "Log in" : "Create an account"}</Link>
+          <Link className="verified" to={isSignup ? "/login" : "/signup"} state={state}>{isSignup ? "Log in" : "Create an account"}</Link>
         </p>
       </form>
     </main>
