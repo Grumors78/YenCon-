@@ -8,7 +8,7 @@ export default function Header() {
   return (
     <header className="header">
       <div className="wrap">
-        <Link to="/" className="logo">Yen<span>Con</span></Link>
+        <Link to="/" className="logo" aria-label="Yen Con home"><img src="/logo.png" alt="Yen Con" width="158" height="34" /></Link>
         <Link to="/account" className="avatar-link" aria-label={user ? "Your profile and settings" : "Log in or sign up"}>
           <Avatar user={user} logo={shopLogo} />
         </Link>

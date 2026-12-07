@@ -13,7 +13,7 @@
 .dash-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
 .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; display: grid; gap: 2px; }
-.stat strong { font: 800 1.8rem var(--font-head); }
+.stat strong { font: 700 1.8rem var(--font-head); }
 .stat span { font-size: 0.82rem; color: var(--muted); }
 .dash-main .btn { justify-self: start; }
 .rows { list-style: none; display: grid; gap: 10px; }

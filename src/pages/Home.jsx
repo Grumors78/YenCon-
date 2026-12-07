@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { categories, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 
@@ -54,13 +55,13 @@ export default function Home() {
         {error ? (
           <div className="empty"><h3>Could not load products</h3><p>{error}</p><button className="btn" onClick={reload}>Try again</button></div>
         ) : loading && !data ? (
-          <p className="state">Loading products…</p>
+          <ProductGridSkeleton />
         ) : items.length === 0 ? (
           <div className="empty"><h3>No products found</h3><p>Try another town or category, or clear your search.</p></div>
         ) : (
           <>
             <h2 className="section-title">{data.total} {data.total === 1 ? "product" : "products"}</h2>
-            <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+            <div className={"grid" + (loading ? " busy" : "")} aria-busy={loading}>{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
             {data.pages > 1 && (
               <div className="pager">
                 <button className="chip" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>

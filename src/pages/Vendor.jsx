@@ -1,5 +1,6 @@
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductGridSkeleton, ShopHeadSkeleton } from "../components/Skeletons.jsx";
 import { thumb } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 
@@ -9,7 +10,7 @@ export default function Vendor() {
   const prods = useFetch(`/products?vendor=${id}&limit=40`);
   const v = shop.data?.vendor;
 
-  if (shop.loading) return <main className="wrap"><p className="state">Loading…</p></main>;
+  if (shop.loading) return <main className="wrap detail"><ShopHeadSkeleton /><ProductGridSkeleton count={4} /></main>;
   if (shop.error || !v) {
     return (
       <main className="wrap empty">
@@ -35,7 +36,7 @@ export default function Vendor() {
         <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
       </section>
       <h2 className="section-title">{items.length} {items.length === 1 ? "product" : "products"}</h2>
-      {prods.loading ? <p className="state">Loading products…</p> : <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>}
+      {prods.loading ? <ProductGridSkeleton count={4} /> : <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>}
     </main>
   );
 }

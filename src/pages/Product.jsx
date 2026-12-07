@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductDetailSkeleton } from "../components/Skeletons.jsx";
 import { naira, colorFor, thumb } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 import { useSaved } from "../context/SavedContext.jsx";
@@ -14,7 +15,7 @@ export default function Product() {
   const [pic, setPic] = useState(0);
   useEffect(() => setPic(0), [id]);
 
-  if (loading) return <main className="wrap"><p className="state">Loading…</p></main>;
+  if (loading) return <ProductDetailSkeleton />;
   if (error || !product) {
     return (
       <main className="wrap empty">

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { api } from "../api.js";
 import { useSaved } from "../context/SavedContext.jsx";
 
@@ -21,7 +22,7 @@ export default function Saved() {
     <main className="wrap detail">
       <h1 className="section-title">Saved items</h1>
       {items === null ? (
-        <p className="state">Loading…</p>
+        <ProductGridSkeleton count={Math.min(Math.max(ids.length, 2), 8)} />
       ) : items.length ? (
         <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
       ) : (

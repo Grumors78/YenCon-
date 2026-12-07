@@ -1,5 +1,6 @@
 import { useState } from "react";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { useFetch } from "../useFetch.js";
 
 export default function Ads() {
@@ -16,7 +17,7 @@ export default function Ads() {
       {error ? (
         <div className="empty"><h3>Could not load ads</h3><p>{error}</p><button className="btn" onClick={reload}>Try again</button></div>
       ) : loading && !data ? (
-        <p className="state">Loading ads…</p>
+        <ProductGridSkeleton count={4} />
       ) : items.length === 0 ? (
         <div className="empty"><h3>No ads right now</h3><p>Featured products will show up here. Check back soon.</p></div>
       ) : (

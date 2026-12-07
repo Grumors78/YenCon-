@@ -17,7 +17,7 @@ a.chip { display: inline-block; }
 
 /* Header: logo + profile picture only */
 .avatar-link { display: inline-flex; border-radius: 50%; }
-.avatar { position: relative; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff; font: 800 1.05rem var(--font-head); border: 2px solid var(--line); flex: none; }
+.avatar { position: relative; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; display: grid; place-items: center; color: #fff; font: 700 1.05rem var(--font-head); border: 2px solid var(--line); flex: none; }
 .avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar.guest { background: var(--paper); color: var(--muted); }
 .avatar svg { width: 22px; height: 22px; }
@@ -44,7 +44,7 @@ a.chip { display: inline-block; }
 body.has-tabbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px)); }
 .tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; background: var(--card); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom, 0px); }
 .tabbar ul { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 560px; margin: 0 auto; }
-.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px 10px; font: 700 0.72rem var(--font-body); color: var(--muted); }
+.tabbar a { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 9px 4px 10px; font: 600 0.66rem var(--font-body); color: var(--muted); }
 .tabbar a img { width: 24px; height: 24px; }
 .tabbar a.active { color: var(--brand); box-shadow: inset 0 3px 0 var(--brand); }
 
@@ -53,7 +53,7 @@ body.has-tabbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
 .page-pad > h1 { margin-bottom: 4px; }
 .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 18px; }
 @media (min-width: 720px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
-.cat-tile { display: grid; justify-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 12px; font: 800 1rem var(--font-head); text-align: center; }
+.cat-tile { display: grid; justify-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 12px; font: 700 1rem var(--font-head); text-align: center; }
 .cat-tile:hover { border-color: var(--brand); }
 .cat-emoji { font-size: 2.2rem; line-height: 1; }
 .cat-img { width: 48px; height: 48px; object-fit: contain; }

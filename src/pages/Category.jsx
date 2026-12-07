@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
+import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { CategoryIcon } from "../icons.jsx";
 import { categories, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
@@ -43,13 +44,13 @@ export default function Category() {
       {error ? (
         <div className="empty"><h3>Could not load products</h3><p>{error}</p><button className="btn" onClick={reload}>Try again</button></div>
       ) : loading && !data ? (
-        <p className="state">Loading products…</p>
+        <ProductGridSkeleton />
       ) : items.length === 0 ? (
         <div className="empty"><h3>Nothing here yet</h3><p>No {name.toLowerCase()} products{town ? ` in ${town}` : ""} right now. Check back soon.</p></div>
       ) : (
         <>
           <h2 className="section-title">{data.total} {data.total === 1 ? "product" : "products"}</h2>
-          <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
+          <div className={"grid" + (loading ? " busy" : "")} aria-busy={loading}>{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
           {data.pages > 1 && (
             <div className="pager">
               <button className="chip" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
