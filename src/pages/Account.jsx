@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Avatar from "../components/Avatar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useSaved } from "../context/SavedContext.jsx";
+import { useNotifications } from "../context/NotificationsContext.jsx";
 
 const ROLES = { customer: "Member", vendor: "Seller", admin: "Admin" };
 
@@ -9,6 +10,7 @@ const ROLES = { customer: "Member", vendor: "Seller", admin: "Admin" };
 export default function Account() {
   const { user, loading, shopLogo, logout } = useAuth();
   const { ids } = useSaved();
+  const { unread } = useNotifications();
   const navigate = useNavigate();
   const savedLabel = ids.length ? `Saved items (${ids.length})` : "Saved items";
 
@@ -30,6 +32,7 @@ export default function Account() {
         </div>
         <ul className="menu">
           <li><Link to="/saved">{savedLabel}</Link></li>
+          <li><Link to="/support">Help &amp; support</Link></li>
           <li><Link to="/sell">Sell on Yen Con</Link></li>
         </ul>
       </main>
@@ -70,7 +73,9 @@ export default function Account() {
 
       <h2 className="menu-title">Account</h2>
       <ul className="menu">
+        <li><Link to="/notifications"><span>Notifications{unread > 0 && <span className="badge">{unread > 99 ? "99+" : unread}</span>}</span></Link></li>
         <li><Link to="/saved">{savedLabel}</Link></li>
+        <li><Link to="/support">Help &amp; support</Link></li>
         <li><Link to="/account/password">Change password</Link></li>
         <li><button className="danger" onClick={() => { logout(); navigate("/"); }}>Log out</button></li>
       </ul>

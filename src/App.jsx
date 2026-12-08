@@ -6,6 +6,8 @@ import Product from "./pages/Product.jsx";
 import Vendor from "./pages/Vendor.jsx";
 import Auth from "./pages/Auth.jsx";
 import Saved from "./pages/Saved.jsx";
+import Notifications from "./pages/Notifications.jsx";
+import Support from "./pages/Support.jsx";
 import Categories from "./pages/Categories.jsx";
 import Category from "./pages/Category.jsx";
 import Ads from "./pages/Ads.jsx";
@@ -21,6 +23,7 @@ import DashAddProduct from "./pages/DashAddProduct.jsx";
 import DashProfile from "./pages/DashProfile.jsx";
 import { SavedProvider } from "./context/SavedContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
+import { NotificationsProvider } from "./context/NotificationsContext.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import "./pages/pages.css";
 import "./pages/extras.css";
@@ -39,12 +42,15 @@ export default function App() {
   return (
     <AuthProvider>
     <SavedProvider>
+    <NotificationsProvider>
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/product/:id" element={<Product />} />
         <Route path="/vendor/:id" element={<Vendor />} />
         <Route path="/saved" element={<Saved />} />
+        <Route path="/notifications" element={<RequireRole roles={["customer", "vendor", "admin"]}><Notifications /></RequireRole>} />
+        <Route path="/support" element={<Support />} />
         <Route path="/categories" element={<Categories />} />
         <Route path="/category/:name" element={<Category />} />
         <Route path="/ads" element={<Ads />} />
@@ -65,6 +71,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <TabBar />
+    </NotificationsProvider>
     </SavedProvider>
     </AuthProvider>
   );

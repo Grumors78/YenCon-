@@ -64,3 +64,35 @@ body.has-tabbar { padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
 .tag.ad { background: #fef3c7; color: #92400e; }
 .ad-note { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; display: grid; gap: 6px; }
 .ad-note h2 { font-size: 1.1rem; }
+
+/* Red dot on the profile picture and badge in the menu */
+.avatar-link { position: relative; }
+.dot { position: absolute; top: 0; right: 0; width: 13px; height: 13px; background: #dc2626; border: 2px solid #fff; border-radius: 50%; }
+.badge { display: inline-block; margin-left: 8px; background: #dc2626; color: #fff; border-radius: 99px; padding: 1px 8px; font-size: 0.72rem; font-weight: 700; vertical-align: middle; }
+
+/* Notifications page */
+.notes-page { max-width: 640px; }
+.notes-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.notes { list-style: none; display: grid; gap: 10px; padding-bottom: 24px; }
+.note { display: flex; align-items: stretch; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.note.unread { border-color: var(--brand); background: #f6f7ff; }
+.note-main { flex: 1; min-width: 0; display: flex; gap: 12px; align-items: flex-start; padding: 14px; background: none; border: 0; text-align: left; cursor: pointer; font: inherit; color: var(--ink); }
+.note-icon { font-size: 1.4rem; line-height: 1.2; }
+.note-text { display: grid; gap: 3px; min-width: 0; overflow-wrap: anywhere; font-size: 0.9rem; }
+.note-text strong { font-family: var(--font-head); font-size: 1rem; }
+.note-dot { flex: none; width: 10px; height: 10px; margin-top: 6px; background: #dc2626; border-radius: 50%; }
+.note-x { flex: none; width: 44px; background: none; border: 0; border-left: 1px solid var(--line); font-size: 1.4rem; color: var(--muted); cursor: pointer; }
+.note-x:hover { background: var(--paper); color: #b91c1c; }
+
+/* Support page */
+.support { max-width: 520px; padding-top: 20px; padding-bottom: 48px; display: grid; gap: 16px; }
+.support-card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 12px; }
+.support-card h2 { font-size: 1.05rem; }
+.support-card.center { text-align: center; justify-items: center; }
+.support .btn.wa { text-align: center; }
+.support .auth-card { max-width: none; }
+.auth-card select, .auth-card textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); background: var(--card); color: var(--ink); }
+.auth-card textarea { min-height: 140px; resize: vertical; }
+.auth-card .hint { font-weight: 400; font-size: 0.78rem; color: var(--muted); }
+.auth-card .hint.right { text-align: right; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }

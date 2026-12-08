@@ -6,22 +6,23 @@ import { api } from "../api.js";
 import { useSaved } from "../context/SavedContext.jsx";
 
 export default function Saved() {
-  const { ids } = useSaved();
+  const { ids, ready } = useSaved();
   const [items, setItems] = useState(null);
   const key = ids.join(",");
 
   useEffect(() => {
+    if (!ready) return;
     let live = true;
     // A product the vendor deleted just drops out of the list.
     Promise.all(ids.map((id) => api(`/products/${id}`).then((d) => d.product).catch(() => null)))
       .then((list) => live && setItems(list.filter(Boolean)));
     return () => { live = false; };
-  }, [key]);
+  }, [key, ready]);
 
   return (
     <main className="wrap detail">
       <h1 className="section-title">Saved items</h1>
-      {items === null ? (
+      {!ready || items === null ? (
         <ProductGridSkeleton count={Math.min(Math.max(ids.length, 2), 8)} />
       ) : items.length ? (
         <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>
