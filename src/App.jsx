@@ -1,4 +1,5 @@
-import { Routes, Route, Link } from "react-router-dom";
+import { useEffect } from "react";
+import { Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import TabBar from "./components/TabBar.jsx";
 import Home from "./pages/Home.jsx";
@@ -38,11 +39,20 @@ function NotFound() {
   );
 }
 
+// A new page opens at the top. (Going back keeps the browser's own scroll position.)
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  const type = useNavigationType();
+  useEffect(() => { if (type !== "POP") window.scrollTo(0, 0); }, [pathname, type]);
+  return null;
+}
+
 export default function App() {
   return (
     <AuthProvider>
     <SavedProvider>
     <NotificationsProvider>
+      <ScrollToTop />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

@@ -25,7 +25,6 @@ export default function Vendor() {
 
   return (
     <main className="wrap detail">
-      <Link to="/" className="back">Back to products</Link>
       <section className="shop-head">
         {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
         <div>

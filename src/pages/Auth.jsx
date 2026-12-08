@@ -20,7 +20,7 @@ export default function Auth({ mode }) {
         ? await signup({ name: f.get("name"), login: f.get("login"), password: f.get("password") })
         : await login(f.get("login"), f.get("password"));
       const from = typeof state?.from === "string" && /^\/(?!\/)/.test(state.from) ? state.from : null; // only paths inside this site
-      navigate(from || (user.role === "vendor" ? "/dashboard" : "/"));
+      navigate(from || (user.role === "vendor" ? "/dashboard" : "/"), { replace: true });
     } catch (err) {
       setError(err.message);
       setBusy(false);

@@ -29,7 +29,6 @@ export default function Category() {
 
   return (
     <main className="wrap page-pad">
-      <Link to="/categories" className="back">All categories</Link>
       <div className="cat-head">
         <CategoryIcon name={name} />
         <h1>{name}</h1>

@@ -28,7 +28,6 @@ export default function AccountPassword() {
 
   return (
     <main className="wrap auth">
-      <Link to="/account" className="back">Back to profile</Link>
       <form className="auth-card" onSubmit={onSubmit}>
         <h1>Change password</h1>
         <label>Current password<input name="current" type="password" required autoComplete="current-password" /></label>

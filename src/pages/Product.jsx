@@ -33,7 +33,6 @@ export default function Product() {
 
   return (
     <main className="wrap detail">
-      <Link to="/" className="back">Back to products</Link>
       <div className="detail-grid">
         <div>
           <div className="detail-img" style={{ background: colorFor(product.title) }}>
