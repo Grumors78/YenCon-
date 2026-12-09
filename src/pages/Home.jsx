@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard.jsx";
+import { Icon } from "../icons.jsx";
 import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { categories, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
@@ -33,11 +34,18 @@ export default function Home() {
           <h1>Buy from vendors in your own state</h1>
           <p>Browse real products, then chat with the seller on WhatsApp to order.</p>
           <div className="search">
-            <input type="search" placeholder="Search products" aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} />
-            <select aria-label="Town" value={town} onChange={(e) => pick(setTown)(e.target.value)}>
-              <option value="">All towns</option>
-              {towns.map((t) => <option key={t}>{t}</option>)}
-            </select>
+            <label className="search-field">
+              <Icon name="search" size={20} />
+              <input type="search" placeholder="Search products" aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} />
+            </label>
+            <label className="town-pill">
+              <Icon name="pin" size={16} />
+              <select aria-label="Town" value={town} onChange={(e) => pick(setTown)(e.target.value)}>
+                <option value="">All towns</option>
+                {towns.map((t) => <option key={t}>{t}</option>)}
+              </select>
+              <Icon name="chevron" size={16} />
+            </label>
           </div>
         </div>
       </section>

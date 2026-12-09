@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
 import { ProductGridSkeleton, ShopHeadSkeleton } from "../components/Skeletons.jsx";
 import { thumb } from "../lib.js";
+import { Icon } from "../icons.jsx";
 import { useFetch } from "../useFetch.js";
 
 export default function Vendor() {
@@ -26,15 +27,18 @@ export default function Vendor() {
   return (
     <main className="wrap detail">
       <section className="shop-head">
-        {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
-        <div>
-          <h1>{v.shop}</h1>
-          <p className="meta">{v.town}{v.verified && <span className="verified"> · Verified vendor</span>}</p>
-          {v.description && <p>{v.description}</p>}
+        <div className="shop-id">
+          {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
+          <div className="shop-id-text">
+            <h1>{v.shop}</h1>
+            {v.verified && <span className="vtag"><Icon name="check" size={14} /> Verified seller</span>}
+            <p className="meta loc"><Icon name="pin" size={14} /> {v.town}{!prods.loading && ` · ${items.length} ${items.length === 1 ? "product" : "products"}`}</p>
+          </div>
         </div>
-        <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        {v.description && <p className="shop-desc">{v.description}</p>}
+        <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">Chat with seller</a>
       </section>
-      <h2 className="section-title">{items.length} {items.length === 1 ? "product" : "products"}</h2>
+      <h2 className="section-title">Products from {v.shop}</h2>
       {prods.loading ? <ProductGridSkeleton count={4} /> : <div className="grid">{items.map((p) => <ProductCard key={p.id} product={p} />)}</div>}
     </main>
   );

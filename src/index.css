@@ -1,14 +1,15 @@
 :root {
   --ink: #1b1f3b;
-  --muted: #5d6280;
-  --paper: #f6f7fb;
+  --muted: #6b7194;
+  --paper: #f5f6fb;
   --card: #ffffff;
-  --line: #dfe2ee;
+  --line: #e3e5f0;
+  --tint: #e8ebff;
   --brand: #2d3fe0;
   --brand-dark: #1f2db0;
-  --saffron: #ffb400;
-  --ok: #0b7a4b;
-  --radius: 14px;
+  --saffron: #e7a229;
+  --ok: #15803d;
+  --radius: 16px;
   --font-head: "Quicksand", system-ui, sans-serif;
   --font-body: "Montserrat", system-ui, sans-serif;
 }

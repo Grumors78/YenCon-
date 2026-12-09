@@ -11,12 +11,24 @@ export default function Sell() {
 
   if (!user) {
     return (
-      <main className="wrap page-pad sell">
-        <h1>Sell on Yen Con</h1>
-        <p className="meta">Reach buyers in your state. Set up a free shop, add your products with photos, and let buyers chat with you on WhatsApp.</p>
-        <div className="profile-actions">
-          <Link className="btn" to="/login" state={{ from: "/sell" }}>Log in</Link>
-          <Link className="btn ghost" to="/signup" state={{ from: "/sell" }}>Create account</Link>
+      <main className="sell-landing">
+        <section className="sell-hero">
+          <div className="wrap">
+            <div className="sell-ic" aria-hidden="true">🏪</div>
+            <h1>Sell on Yen Con</h1>
+            <p>Open a free shop and reach buyers across your state. They contact you directly on WhatsApp.</p>
+          </div>
+        </section>
+        <div className="wrap">
+          <ul className="perks">
+            <li className="perk"><span className="perk-ic" aria-hidden="true">⚡</span><span><strong>Set up in minutes</strong><span>Add your shop details and your first product.</span></span></li>
+            <li className="perk"><span className="perk-ic" aria-hidden="true">💬</span><span><strong>Chat on WhatsApp</strong><span>Customers message you straight from your listing.</span></span></li>
+            <li className="perk"><span className="perk-ic" aria-hidden="true">✅</span><span><strong>Get verified</strong><span>A verified badge builds trust with new buyers.</span></span></li>
+          </ul>
+          <div className="sell-actions">
+            <Link className="btn" to="/signup" state={{ from: "/sell" }}>Create a free account</Link>
+            <Link className="btn ghost" to="/login" state={{ from: "/sell" }}>I already have an account</Link>
+          </div>
         </div>
       </main>
     );

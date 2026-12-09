@@ -31,6 +31,7 @@ export default function Auth({ mode }) {
     <main className="wrap auth">
       <form className="auth-card" onSubmit={onSubmit}>
         <h1>{isSignup ? "Create your account" : "Log in"}</h1>
+        <p className="auth-sub">{isSignup ? "Join Yen Con to save products, get price alerts, and open your own shop." : "Welcome back. Log in to save products and chat with sellers."}</p>
 
         {isSignup && (
           <>
@@ -41,15 +42,13 @@ export default function Auth({ mode }) {
         <label>Email or phone number<input name="login" required autoComplete="username" /></label>
         <label>Password<input name="password" type="password" required minLength={8} maxLength={72} autoComplete={isSignup ? "new-password" : "current-password"} /></label>
 
-        {!isSignup && <p><Link className="verified" to="/forgot-password">Forgot password?</Link></p>}
+        {!isSignup && <Link className="auth-forgot" to="/forgot-password">Forgot password?</Link>}
         {error && <p className="form-error" role="alert">{error}</p>}
         <button className="btn" type="submit" disabled={busy}>
           {busy ? "Please wait…" : isSignup ? "Create account" : "Log in"}
         </button>
-        <p>
-          {isSignup ? "Already have an account? " : "New to Yen Con? "}
-          <Link className="verified" to={isSignup ? "/login" : "/signup"} state={state}>{isSignup ? "Log in" : "Create an account"}</Link>
-        </p>
+        <p className="auth-alt">{isSignup ? "Already have an account?" : "New to Yen Con?"}</p>
+        <Link className="btn ghost" to={isSignup ? "/login" : "/signup"} state={state}>{isSignup ? "Log in" : "Create an account"}</Link>
       </form>
     </main>
   );

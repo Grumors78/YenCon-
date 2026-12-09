@@ -27,7 +27,7 @@ export default function TabBar() {
         {TABS.map((t) => (
           <li key={t.to}>
             <NavLink to={t.to} end={t.end} className={({ isActive }) => (isActive ? "active" : "")}>
-              <Icon name={t.icon} />
+              <span className="tab-pill"><Icon name={t.icon} size={22} /></span>
               <span>{t.label}</span>
             </NavLink>
           </li>

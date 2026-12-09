@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { api } from "../api.js";
+import { Icon } from "../icons.jsx";
 import "./dashboard.css";
 
 export default function DashboardLayout() {
@@ -21,16 +22,21 @@ export default function DashboardLayout() {
   useEffect(() => { load(); }, [load]);
 
   const links = [
-    ["/dashboard", "Overview"],
-    ["/dashboard/products", "Products"],
-    ["/dashboard/products/new", "Add"],
-    ["/dashboard/profile", "Shop"],
+    ["/dashboard", "Overview", "chart"],
+    ["/dashboard/products", "Products", "box"],
+    ["/dashboard/products/new", "Add", "sell"],
+    ["/dashboard/profile", "Shop", "store"],
   ];
 
   return (
     <div className="dash">
       <nav className="dash-nav" aria-label="Vendor dashboard">
-        {links.map(([to, label]) => <NavLink key={to} to={to} end>{label}</NavLink>)}
+        {links.map(([to, label, icon]) => (
+          <NavLink key={to} to={to} end>
+            <span className="tab-pill"><Icon name={icon} size={22} /></span>
+            <span>{label}</span>
+          </NavLink>
+        ))}
       </nav>
       <section className="dash-main">
         {error ? (

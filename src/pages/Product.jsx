@@ -4,11 +4,11 @@ import ProductCard from "../components/ProductCard.jsx";
 import { ProductDetailSkeleton } from "../components/Skeletons.jsx";
 import { naira, colorFor, thumb } from "../lib.js";
 import { useFetch } from "../useFetch.js";
-import { useSaved } from "../context/SavedContext.jsx";
+import { Icon } from "../icons.jsx";
+import SaveButton from "../components/SaveButton.jsx";
 
 export default function Product() {
   const { id } = useParams();
-  const { ids, toggle } = useSaved();
   const { data, error, loading } = useFetch(`/products/${id}`);
   const product = data?.product;
   const related = useFetch(product ? `/products?category=${encodeURIComponent(product.category)}&limit=5` : null);
@@ -27,16 +27,16 @@ export default function Product() {
   }
 
   const v = product.vendor;
-  const saved = ids.includes(product.id);
   const text = encodeURIComponent(`Hi ${v.shop}, I saw "${product.title}" on Yen Con. Is it available?`);
   const more = (related.data?.items || []).filter((p) => p.id !== product.id).slice(0, 4);
 
   return (
-    <main className="wrap detail">
+    <main className="wrap detail product-page">
       <div className="detail-grid">
         <div>
           <div className="detail-img" style={{ background: colorFor(product.title) }}>
             {product.images[pic] ? <img src={thumb(product.images[pic], 900)} alt={product.title} /> : <span aria-hidden="true">{product.title[0]}</span>}
+            <SaveButton id={product.id} className="save-btn big" size={22} />
           </div>
           {product.images.length > 1 && (
             <div className="thumbs">
@@ -49,18 +49,31 @@ export default function Product() {
           )}
         </div>
         <div className="detail-info">
-          <span className="meta">{product.category}</span>
+          <div className="tags">
+            <span className="pill">{product.category}</span>
+            {product.soldOut ? <span className="pill bad">Sold out</span> : <span className="pill ok">In stock</span>}
+          </div>
           <h1>{product.title}</h1>
           <p className="price big">{naira(product.price)}</p>
-          {product.soldOut && <span className="tag">Sold out</span>}
-          {product.description && <p>{product.description}</p>}
-          <Link to={`/vendor/${v.id}`} className="vendor-card">
-            <strong>{v.shop}</strong>
-            <span className="meta">{v.town}{v.verified && <span className="verified"> · Verified vendor</span>}</span>
+          {product.description && (
+            <section className="about">
+              <h2>About this item</h2>
+              <p>{product.description}</p>
+            </section>
+          )}
+          <Link to={`/vendor/${v.id}`} className="shop-card">
+            {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
+            <span className="shop-card-text">
+              <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Verified</span>}</span>
+              <span className="meta loc"><Icon name="pin" size={13} /> {v.town}</span>
+            </span>
+            <span className="chev"><Icon name="right" size={20} /></span>
           </Link>
-          <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-          <button className="btn ghost" aria-pressed={saved} onClick={() => toggle(product.id)}>{saved ? "Saved ✓" : "Save for later"}</button>
           <p className="meta">Agree on price, delivery and payment directly with the vendor.</p>
+          <div className="action-bar">
+            <SaveButton id={product.id} className="save-btn" size={22} />
+            <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Chat on WhatsApp to order</a>
+          </div>
         </div>
       </div>
 
