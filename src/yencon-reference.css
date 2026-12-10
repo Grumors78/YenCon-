@@ -1,0 +1,157 @@
+/* YenCon UI implementation — aligned to the supplied mobile reference screens. */
+:root {
+  --ink: #20243a;
+  --muted: #85899e;
+  --paper: #f4f5fb;
+  --card: #fff;
+  --line: #e5e6ed;
+  --tint: #e9ebff;
+  --brand: #303fe0;
+  --brand-dark: #2532c5;
+  --saffron: #e5a52b;
+  --ok: #16804b;
+  --radius: 16px;
+  --font-head: "Quicksand", system-ui, sans-serif;
+  --font-body: "Montserrat", system-ui, sans-serif;
+}
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font-size: 14px; -webkit-font-smoothing: antialiased; }
+button, input, select, textarea { font-family: var(--font-body); }
+.wrap { max-width: 760px; }
+.header { background: #fff; border: 0; box-shadow: none; }
+.header .wrap { height: 62px; }
+.logo img { height: 32px; }
+.back-btn { width: 34px; height: 38px; margin-left: -6px; margin-right: 2px; }
+.avatar { width: 36px; height: 36px; background: var(--saffron); border: 0; color: #fff; font-size: .95rem; }
+.avatar.guest { background: var(--saffron); color: #fff; }
+.avatar-link { margin-right: 2px; }
+
+/* Main browse view */
+.hero { background: #fff; color: var(--ink); padding: 14px 0 8px; }
+.hero h1 { font-size: clamp(1.45rem, 5vw, 1.9rem); max-width: 25ch; margin-bottom: 6px; }
+.hero p { color: var(--muted); font-size: .84rem; margin-bottom: 14px; }
+.search { max-width: none; gap: 9px; }
+.search-field { height: 48px; border: 1px solid var(--line); border-radius: 14px; box-shadow: none; }
+.search .town-pill { height: 44px; background: #fff; border: 1px solid var(--line); border-radius: 13px; color: var(--ink); }
+.search .town-pill select { color: var(--ink); }
+.search .town-pill select option { color: var(--ink); }
+.chips { gap: 9px; padding: 14px 0 12px; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { padding: 8px 15px; background: #fff; border: 1px solid #dfe1e9; border-radius: 12px; color: var(--ink); font-size: .78rem; }
+.chips .chip.active { background: var(--tint); border-color: var(--brand); color: var(--brand); }
+.chips .chip.active::before { content: "✓"; margin-right: 7px; }
+.section-title { margin: 8px 0 12px; font-size: 1.22rem; }
+.grid { gap: 10px; padding-bottom: 34px; }
+.pcard { border: 1px solid #e7e8ef; border-radius: 15px; box-shadow: 0 2px 7px rgba(31,35,65,.045); }
+.pcard .pimg { aspect-ratio: 1 / 1; font-size: 3rem; }
+.pcard .pimg img { width: 100%; height: 100%; object-fit: cover; }
+.pbody { padding: 9px 10px 11px; gap: 3px; }
+.pbody h3 { color: var(--ink); font-size: .76rem; min-height: 0; line-height: 1.35; }
+.pbody .price { color: var(--ok); font-size: .84rem; }
+.shop-line { font-size: .64rem; }
+.vtag { font-size: .65rem; }
+.save-btn { width: 31px; height: 31px; top: 7px; right: 7px; box-shadow: none; border: 1px solid rgba(30,35,60,.08); }
+
+/* Shared page surfaces and forms */
+.detail, .profile, .support, .page-pad, .auth { padding-top: 18px; padding-bottom: 34px; }
+.profile, .support, .auth { max-width: 520px; }
+.profile-head, .support-card, .auth-card, .menu, .shop-head, .shop-card, .ad-note { background: #fff; border: 1px solid var(--line); border-radius: 17px; box-shadow: none; }
+.profile-head { padding: 15px; }
+.profile-head h1, .auth-card h1 { font-size: 1.35rem; }
+.role-tag { background: var(--tint); color: var(--brand); }
+.menu-title { margin-top: 8px; }
+.menu a, .menu button { padding: 14px 15px; font-size: .83rem; }
+.menu a::after { content: "›"; }
+.auth-card { padding: 20px 17px; gap: 13px; }
+.auth-sub { margin-top: -5px; line-height: 1.55; }
+.auth-card label, .form label { gap: 6px; font-size: .75rem; font-weight: 700; }
+.auth-card input:not([type="radio"]), .auth-card select, .form input:not([type="file"]), .form select, .form textarea, .auth-card textarea { min-height: 44px; border: 1px solid var(--line); border-radius: 11px; background: #fff; padding: 11px 13px; font-size: .8rem; color: var(--ink); }
+.auth-card textarea, .form textarea { min-height: 110px; }
+.btn { min-height: 44px; display: inline-flex; justify-content: center; align-items: center; border-radius: 99px; padding: 11px 20px; background: var(--brand); font-size: .8rem; font-weight: 700; }
+.btn:hover { background: var(--brand-dark); }
+.btn.ghost { border: 1px solid var(--line); color: var(--ink); background: #fff; }
+.auth-card .btn, .support-card .btn { width: 100%; }
+
+/* Category, saved products and vendor screens */
+.cat-head { align-items: center; }
+.cat-head h1 { font-size: 1.45rem; }
+.cat-grid { gap: 10px; }
+.cat-tile { background: #fff; border-radius: 14px; }
+.shop-head { padding: 16px; }
+.shop-id h1 { font-size: 1.3rem; }
+.shop-desc { line-height: 1.6; }
+.tags { margin-bottom: 8px; }
+.pill { border-radius: 10px; }
+.detail-info { display: grid; gap: 10px; }
+.detail-info h1 { font-size: 1.35rem; }
+.price.big { color: var(--ok); }
+.action-bar { background: #fff; }
+
+/* Notifications and support */
+.notes-page { max-width: 520px; }
+.notes-page > h1 { margin-bottom: 12px; }
+.notes-actions .chip { border-radius: 99px; }
+.notes { gap: 8px; }
+.note { border-radius: 13px; }
+.note.unread { background: #eaecff; border-color: var(--brand); }
+.note-main { padding: 12px; gap: 9px; }
+.note-text { font-size: .76rem; line-height: 1.45; }
+.note-text strong { font-size: .82rem; }
+.note-x { width: 36px; }
+.support { gap: 13px; }
+.support-card { padding: 15px; gap: 10px; }
+.support-card h2 { font-size: .95rem; }
+.support-card .btn.wa { background: #20a45b; }
+
+/* Seller workspace — dashboard, products, add product and shop settings */
+.dash { max-width: 760px; padding: 14px 16px 94px; gap: 14px; }
+.dash-main { gap: 12px; }
+.dash-main h1 { font-size: 1.42rem; }
+.dash-main > .meta { margin-top: -8px; font-size: .76rem; }
+.dash-top { align-items: center; }
+.dash-top h1 { font-size: 1.4rem; }
+.dash-top .btn { min-height: 40px; padding: 9px 15px; }
+.dash-nav { background: #fff; border-top: 1px solid var(--line); }
+.dash-nav a { color: var(--muted); }
+.dash-nav a.active { color: var(--brand); }
+.dash-nav a.active .tab-pill { background: var(--tint); }
+.stats { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 9px; }
+.stat { min-height: 80px; padding: 13px; border-radius: 14px; }
+.stat strong { font-size: 1.65rem; color: var(--brand); }
+.stat span { font-size: .72rem; }
+.dash-main > .btn { width: 100%; min-height: 45px; }
+.rows { gap: 9px; }
+.row { grid-template-columns: 56px minmax(0,1fr); gap: 10px; padding: 10px; border-radius: 14px; }
+.thumb { width: 56px; height: 56px; border-radius: 10px; }
+.row-info strong { font-size: .8rem; }
+.row-info .price { font-size: .76rem; }
+.status { font-size: .65rem; padding: 2px 8px; }
+.row-actions { grid-column: 2; gap: 6px; }
+.row-actions .chip { padding: 6px 11px; font-size: .68rem; }
+.form { width: 100%; max-width: 560px; padding: 16px; gap: 12px; border-radius: 17px; }
+.form .btn { width: 100%; }
+.form input[type="file"] { width: 100%; padding: 12px; border: 1.5px dashed var(--brand); border-radius: 12px; background: #f8f8ff; font-size: .75rem; }
+.form input[type="file"]::file-selector-button { border: 0; border-radius: 20px; padding: 8px 12px; background: var(--tint); color: var(--brand); font-weight: 700; }
+.previews { gap: 8px; }
+.preview { width: 76px; height: 76px; }
+.preview img { border-radius: 11px; }
+.logo-preview, .shop-logo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+
+@media (min-width: 720px) {
+  .wrap { max-width: 980px; }
+  .hero { padding-top: 22px; }
+  .grid { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 14px; }
+  .dash { max-width: 980px; grid-template-columns: 1fr; }
+  .dash-nav { position: fixed; bottom: 0; left: 0; right: 0; top: auto; z-index: 10; flex-direction: row; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 0 0 env(safe-area-inset-bottom,0px); }
+  .dash-nav a { flex-direction: column; text-align: center; padding: 8px 4px 10px; font-size: .68rem; }
+  .dash-nav a .tab-pill { padding: 4px 20px; }
+  .dash { padding-bottom: 94px; }
+}
+@media (max-width: 380px) {
+  .grid { gap: 8px; }
+  .pbody { padding: 8px; }
+  .dash { padding-left: 12px; padding-right: 12px; }
+  .row-actions { grid-column: 1 / -1; }
+}
+
+.save-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }

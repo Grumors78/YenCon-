@@ -13,7 +13,7 @@ export default function SaveButton({ id, className = "save-btn", size = 18 }) {
       aria-label={saved ? "Remove from saved items" : "Save for later"}
       onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggle(id); }}
     >
-      <Icon name="heart" size={size} />
+      {saved ? <Icon name="heart" size={size} /> : <img src="/save-button.png" alt="" aria-hidden="true" />}
     </button>
   );
 }
