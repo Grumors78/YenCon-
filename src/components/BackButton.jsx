@@ -7,7 +7,7 @@ export default function BackButton() {
   const navigate = useNavigate();
   const { key } = useLocation();
   return (
-    <button type="button" className="back-btn" aria-label="Go back" onClick={() => (key === "default" ? navigate("/") : navigate(-1))}>
+    <button type="button" className="back-btn" aria-label="Go back" onClick={() => navigate("/")}>
       <Icon name="back" />
     </button>
   );

@@ -155,3 +155,26 @@ button, input, select, textarea { font-family: var(--font-body); }
 }
 
 .save-btn img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* Navigation refinement: only the homepage has the customer bottom tab bar. */
+.inner-page-header { position: relative; top: auto; background: transparent; border: 0; box-shadow: none; }
+.inner-page-header .wrap { height: 54px; justify-content: flex-start; }
+.inner-page-header .header-left { align-items: center; gap: 8px; }
+.inner-page-header .back-btn { width: 40px; height: 40px; margin: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--brand); }
+.header-back-label { color: var(--ink); font-size: .82rem; font-weight: 700; }
+
+/* Homepage hero: strong contrast and readable supporting copy. */
+.hero { background: linear-gradient(135deg, #2535d5 0%, #3949ed 100%); color: #fff; }
+.hero h1 { color: #fff; font-weight: 800; line-height: 1.18; text-shadow: 0 1px 2px rgba(12, 20, 90, .2); }
+.hero p { color: #f4f5ff; opacity: 1; font-weight: 500; line-height: 1.55; }
+.search .town-pill { min-width: 132px; padding: 0 10px; gap: 6px; color: #20243a; background: #fff; border: 1px solid #d7daea; box-shadow: 0 2px 8px rgba(20, 28, 90, .08); }
+.search .town-pill > svg { flex: 0 0 auto; color: #303fe0; }
+.search .town-pill select { min-width: 0; width: 100%; color: #20243a; background: transparent; font-size: .78rem; font-weight: 700; opacity: 1; }
+.search .town-pill select:focus { outline: 2px solid #9da6ff; outline-offset: 2px; }
+.search .town-pill select option { color: #20243a; background: #fff; }
+
+@media (max-width: 380px) {
+  .search { gap: 7px; }
+  .search .town-pill { min-width: 118px; padding: 0 8px; }
+  .search .town-pill select { font-size: .72rem; }
+}
