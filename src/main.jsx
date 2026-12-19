@@ -1,9 +1,13 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
-import App from "./App.jsx";
 import "./index.css";
-import "./pages/design.css"; // last, so the refreshed design wins over the base styles
+import "./pages/pages.css";
+import "./pages/extras.css";
+import "./pages/dashboard.css";
+import "./pages/design.css";
+import "./yencon-reference.css"; // Last so the updated UI design sheets always take precedence.
+import App from "./App.jsx";
 
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>

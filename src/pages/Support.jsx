@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";
+import { Icon } from "../icons.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { SUPPORT_TOPICS, supportWhatsAppLink } from "../support.js";
 
@@ -49,23 +50,30 @@ export default function Support() {
 
   return (
     <main className="wrap support">
-      <h1 className="section-title">Help &amp; support</h1>
+      <h1>Help &amp; support</h1>
 
       <section className="support-card">
         <h2>Chat with us on WhatsApp</h2>
         <p className="meta">The quickest way to get help. Tap the button and your message is ready to send.</p>
-        <a className="btn wa" href={supportWhatsAppLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+        <a className="btn wa full" href={supportWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+          <Icon name="chat" size={18} /> Chat on WhatsApp
+        </a>
       </section>
 
       <form className="support-card auth-card" onSubmit={onSubmit}>
         <h2>Or send us a message</h2>
-        <p className="meta">We'll reply by email.</p>
+        <p className="meta">We will reply by email.</p>
 
-        {!user && <label>Your name<input name="name" required minLength={2} maxLength={80} autoComplete="name" /></label>}
+        {!user && (
+          <label>
+            Your name
+            <input name="name" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" />
+          </label>
+        )}
         {!user?.email && (
           <label>
             Email address
-            <input name="email" type="email" required maxLength={120} autoComplete="email" />
+            <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
             <span className="hint">{user ? "Your account has no email yet, so tell us where to reply." : "This is where we'll send our reply."}</span>
           </label>
         )}
@@ -76,16 +84,26 @@ export default function Support() {
             {SUPPORT_TOPICS.map((t) => <option key={t}>{t}</option>)}
           </select>
         </label>
-        <label>Subject<input name="subject" required minLength={3} maxLength={100} /></label>
+        <label>
+          Subject
+          <input name="subject" required minLength={3} maxLength={100} placeholder="Short summary" />
+        </label>
         <label>
           Message
-          <textarea name="message" required minLength={10} maxLength={2000} onChange={(e) => setLength(e.target.value.length)} />
-          <span className="hint right">{length}/2000</span>
+          <textarea
+            name="message"
+            required
+            minLength={10}
+            maxLength={2000}
+            placeholder="Tell us a bit more"
+            onChange={(e) => setLength(e.target.value.length)}
+          />
+          <span className="hint right num">{length}/2000</span>
         </label>
         <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="btn" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+        <button className="btn full" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
       </form>
     </main>
   );

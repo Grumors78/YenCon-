@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { api } from "../api.js";
 import { Icon } from "../icons.jsx";
-import "./dashboard.css";
 
 export default function DashboardLayout() {
   const [shop, setShop] = useState(undefined); // undefined = still loading, null = no shop yet
@@ -21,6 +20,11 @@ export default function DashboardLayout() {
   }, []);
   useEffect(() => { load(); }, [load]);
 
+  useEffect(() => {
+    document.body.classList.add("has-dashnav");
+    return () => document.body.classList.remove("has-dashnav");
+  }, []);
+
   const links = [
     ["/dashboard", "Overview", "chart"],
     ["/dashboard/products", "Products", "box"],
@@ -30,14 +34,6 @@ export default function DashboardLayout() {
 
   return (
     <div className="dash">
-      <nav className="dash-nav" aria-label="Vendor dashboard">
-        {links.map(([to, label, icon]) => (
-          <NavLink key={to} to={to} end>
-            <span className="tab-pill"><Icon name={icon} size={22} /></span>
-            <span>{label}</span>
-          </NavLink>
-        ))}
-      </nav>
       <section className="dash-main">
         {error ? (
           <div className="empty"><h3>Could not load your shop</h3><p>{error}</p><button className="btn" onClick={load}>Try again</button></div>
@@ -47,6 +43,14 @@ export default function DashboardLayout() {
           <Outlet context={{ shop, items, reload: load }} />
         )}
       </section>
+      <nav className="dash-nav" aria-label="Vendor dashboard">
+        {links.map(([to, label, icon]) => (
+          <NavLink key={to} to={to} end={to === "/dashboard" || to === "/dashboard/products/new" || to === "/dashboard/profile" || to === "/dashboard/products"}>
+            <span className="tab-pill"><Icon name={icon} size={21} /></span>
+            <span>{label}</span>
+          </NavLink>
+        ))}
+      </nav>
     </div>
   );
 }

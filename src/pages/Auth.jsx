@@ -31,24 +31,54 @@ export default function Auth({ mode }) {
     <main className="wrap auth">
       <form className="auth-card" onSubmit={onSubmit}>
         <h1>{isSignup ? "Create your account" : "Log in"}</h1>
-        <p className="auth-sub">{isSignup ? "Join Yen Con to save products, get price alerts, and open your own shop." : "Welcome back. Log in to save products and chat with sellers."}</p>
+        <p className="auth-sub">
+          {isSignup
+            ? "Join Yen Con to save products, get price alerts, and open your own shop."
+            : "Welcome back. Log in to save products and chat with sellers."}
+        </p>
 
         {isSignup && (
-          <>
-            <label>Full name<input name="name" required minLength={2} maxLength={80} autoComplete="name" /></label>
-          </>
+          <label>
+            Full name
+            <input name="name" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" />
+          </label>
         )}
 
-        <label>Email or phone number<input name="login" required autoComplete="username" /></label>
-        <label>Password<input name="password" type="password" required minLength={8} maxLength={72} autoComplete={isSignup ? "new-password" : "current-password"} /></label>
+        <label>
+          Email or phone
+          <input name="login" required autoComplete="username" placeholder="you@example.com" />
+        </label>
+
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            required
+            minLength={8}
+            maxLength={72}
+            placeholder={isSignup ? "At least 8 characters" : "Your password"}
+            autoComplete={isSignup ? "new-password" : "current-password"}
+          />
+          {isSignup && <span className="hint">Use 8 or more characters.</span>}
+        </label>
 
         {!isSignup && <Link className="auth-forgot" to="/forgot-password">Forgot password?</Link>}
+        {isSignup && (
+          <p className="auth-terms">
+            By creating an account you agree to the Yen Con terms and privacy policy.
+          </p>
+        )}
         {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="btn" type="submit" disabled={busy}>
+
+        <button className="btn full" type="submit" disabled={busy}>
           {busy ? "Please wait…" : isSignup ? "Create account" : "Log in"}
         </button>
+
         <p className="auth-alt">{isSignup ? "Already have an account?" : "New to Yen Con?"}</p>
-        <Link className="btn ghost" to={isSignup ? "/login" : "/signup"} state={state}>{isSignup ? "Log in" : "Create an account"}</Link>
+        <Link className="btn ghost full" to={isSignup ? "/login" : "/signup"} state={state}>
+          {isSignup ? "Log in" : "Create an account"}
+        </Link>
       </form>
     </main>
   );

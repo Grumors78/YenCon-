@@ -14,7 +14,7 @@ export default function ProductCard({ product, badge }) {
         </div>
         <div className="pbody">
           <h3>{product.title}</h3>
-          <span className="price">{naira(product.price)}</span>
+          <span className="price num">{naira(product.price)}</span>
           {badge && <span className="tag ad">{badge}</span>}
           {product.soldOut && <span className="tag">Sold out</span>}
           {v && <span className="meta shop-line">{v.shop} · {v.town}</span>}

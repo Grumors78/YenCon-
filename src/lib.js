@@ -1,5 +1,14 @@
 // Keep these two lists the same as src/constants.js on the server.
-export const categories = ["Fashion", "Food", "Electronics", "Beauty", "Home"];
+export const categories = [
+  "Fashion",
+  "Food",
+  "Electronics",
+  "Beauty",
+  "Home & living",
+  "Phones",
+  "Services",
+  "Other",
+];
 export const towns = ["Yenagoa", "Ogbia", "Sagbama", "Brass"];
 
 export const naira = (n) => "₦" + Number(n).toLocaleString("en-NG");

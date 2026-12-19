@@ -1,20 +1,42 @@
-import { useLocation } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import BackButton from "./BackButton.jsx";
-import { isMainPage } from "../nav.js";
+import Avatar from "./Avatar.jsx";
+import { useAuth } from "../context/AuthContext.jsx";
+import { useNotifications } from "../context/NotificationsContext.jsx";
+import { isHomePage } from "../nav.js";
 
-// The home screen uses its own hero area. Inner screens get a compact
-// back-to-home control instead of the full global header.
+// Home displays the Yen Con logo and account avatar trigger.
+// Categories, Ads, Sell, and all inner screens display the circular back button from the mockups.
 export default function Header() {
   const { pathname } = useLocation();
-  if (isMainPage(pathname)) return null;
+  const { user, shopLogo } = useAuth();
+  const { unread } = useNotifications();
+  const home = isHomePage(pathname);
+
+  if (home) {
+    return (
+      <header className="header home-header">
+        <div className="wrap">
+          <Link to="/" className="logo" aria-label="Yen Con home">
+            <img src="/logo.png" alt="Yen Con" />
+          </Link>
+          <Link
+            to="/account"
+            className="avatar-link"
+            aria-label={user ? `Account (${user.name})` : "Log in or view account"}
+          >
+            <Avatar user={user} logo={shopLogo} />
+            {unread > 0 && <span className="dot" aria-hidden="true" />}
+          </Link>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header className="header inner-page-header">
       <div className="wrap">
-        <div className="header-left">
-          <BackButton />
-          <span className="header-back-label">Back to home</span>
-        </div>
+        <BackButton />
       </div>
     </header>
   );

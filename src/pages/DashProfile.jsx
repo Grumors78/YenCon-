@@ -7,9 +7,11 @@ export default function DashProfile() {
   const { setShopLogo } = useAuth();
   return (
     <>
-      <h1>Shop profile</h1>
+      <h1>Shop settings</h1>
       <ShopForm
         shop={shop}
+        showVerification
+        submitLabel="Save changes"
         onSaved={async (_res, logoUrl) => {
           await reload();
           setShopLogo(logoUrl); // keeps the profile picture in the header up to date

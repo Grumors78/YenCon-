@@ -54,7 +54,7 @@ export default function Product() {
             {product.soldOut ? <span className="pill bad">Sold out</span> : <span className="pill ok">In stock</span>}
           </div>
           <h1>{product.title}</h1>
-          <p className="price big">{naira(product.price)}</p>
+          <p className="price big num">{naira(product.price)}</p>
           {product.description && (
             <section className="about">
               <h2>About this item</h2>

@@ -1,14 +1,19 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { Icon } from "../icons.jsx";
 
-// Goes back to the page the person came from. If they opened this page straight from a link (nothing to go back to),
-// it goes to the home page instead of leaving the site.
+// Circular back button used on Categories and every inner screen.
+// Navigates back in history when available, otherwise falls back to Home.
 export default function BackButton() {
   const navigate = useNavigate();
   const { key } = useLocation();
   return (
-    <button type="button" className="back-btn" aria-label="Go back" onClick={() => navigate("/")}>
-      <Icon name="back" />
+    <button
+      type="button"
+      className="back-btn"
+      aria-label="Go back"
+      onClick={() => (key !== "default" ? navigate(-1) : navigate("/"))}
+    >
+      <Icon name="back" size={20} />
     </button>
   );
 }

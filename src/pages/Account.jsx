@@ -6,7 +6,7 @@ import { useNotifications } from "../context/NotificationsContext.jsx";
 
 const ROLES = { customer: "Member", vendor: "Seller", admin: "Admin" };
 
-// Opens when someone taps the profile picture in the header.
+// Opens when someone taps the profile picture on Home.
 export default function Account() {
   const { user, loading, shopLogo, logout } = useAuth();
   const { ids } = useSaved();
@@ -30,9 +30,13 @@ export default function Account() {
           <Link className="btn" to="/login">Log in</Link>
           <Link className="btn ghost" to="/signup">Create account</Link>
         </div>
+        <h2 className="menu-title">Account</h2>
         <ul className="menu">
           <li><Link to="/saved">{savedLabel}</Link></li>
           <li><Link to="/support">Help &amp; support</Link></li>
+        </ul>
+        <h2 className="menu-title">Sell</h2>
+        <ul className="menu">
           <li><Link to="/sell">Sell on Yen Con</Link></li>
         </ul>
       </main>
@@ -50,6 +54,21 @@ export default function Account() {
         </div>
       </div>
 
+      <h2 className="menu-title">Account</h2>
+      <ul className="menu">
+        <li>
+          <Link to="/notifications">
+            <span>
+              Notifications
+              {unread > 0 && <span className="badge num">{unread > 99 ? "99+" : unread}</span>}
+            </span>
+          </Link>
+        </li>
+        <li><Link to="/saved">{savedLabel}</Link></li>
+        <li><Link to="/support">Help &amp; support</Link></li>
+        <li><Link to="/account/password">Change password</Link></li>
+      </ul>
+
       {user.role === "vendor" && (
         <>
           <h2 className="menu-title">Your shop</h2>
@@ -57,7 +76,7 @@ export default function Account() {
             <li><Link to="/dashboard">Seller dashboard</Link></li>
             <li><Link to="/dashboard/products/new">Add a product</Link></li>
             <li><Link to="/dashboard/products">My products</Link></li>
-            <li><Link to="/dashboard/profile">Shop profile</Link></li>
+            <li><Link to="/dashboard/profile">Shop settings</Link></li>
           </ul>
         </>
       )}
@@ -71,13 +90,19 @@ export default function Account() {
         </>
       )}
 
-      <h2 className="menu-title">Account</h2>
-      <ul className="menu">
-        <li><Link to="/notifications"><span>Notifications{unread > 0 && <span className="badge">{unread > 99 ? "99+" : unread}</span>}</span></Link></li>
-        <li><Link to="/saved">{savedLabel}</Link></li>
-        <li><Link to="/support">Help &amp; support</Link></li>
-        <li><Link to="/account/password">Change password</Link></li>
-        <li><button className="danger" onClick={() => { logout(); navigate("/"); }}>Log out</button></li>
+      <ul className="menu menu-danger">
+        <li>
+          <button
+            type="button"
+            className="danger"
+            onClick={() => {
+              logout();
+              navigate("/");
+            }}
+          >
+            Log out
+          </button>
+        </li>
       </ul>
     </main>
   );

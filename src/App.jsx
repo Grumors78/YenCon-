@@ -26,9 +26,6 @@ import { SavedProvider } from "./context/SavedContext.jsx";
 import { AuthProvider } from "./context/AuthContext.jsx";
 import { NotificationsProvider } from "./context/NotificationsContext.jsx";
 import RequireRole from "./components/RequireRole.jsx";
-import "./pages/pages.css";
-import "./pages/extras.css";
-import "./yencon-reference.css";
 
 function NotFound() {
   return (

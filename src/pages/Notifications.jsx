@@ -1,10 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
+import { Icon, NotificationIcon } from "../icons.jsx";
 import { timeAgo } from "../lib.js";
 import { useNotifications } from "../context/NotificationsContext.jsx";
-
-const ICON = { product: "🏷️", shop: "🏪", support: "💬", system: "📣" };
 
 export default function Notifications() {
   const navigate = useNavigate();
@@ -15,7 +14,10 @@ export default function Notifications() {
   function load() {
     setError("");
     api("/notifications")
-      .then((d) => { setItems(d.items); setUnread(d.unread); })
+      .then((d) => {
+        setItems(d.items);
+        setUnread(d.unread);
+      })
       .catch((e) => setError(e.message));
   }
   useEffect(load, []);
@@ -50,10 +52,12 @@ export default function Notifications() {
   const hasUnread = items?.some((n) => !n.read);
 
   return (
-    <main className="wrap detail notes-page">
-      <h1 className="section-title">Notifications</h1>
+    <main className="wrap page-pad notes-page">
+      <h1>Notifications</h1>
       {error ? (
-        <p className="form-error" role="alert">{error} <button className="chip" onClick={load}>Try again</button></p>
+        <p className="form-error" role="alert">
+          {error} <button className="chip" onClick={load}>Try again</button>
+        </p>
       ) : items === null ? (
         <div role="status" aria-label="Loading notifications">
           {[0, 1, 2, 3].map((i) => <div key={i} className="skel skel-note-row" />)}
@@ -67,14 +71,14 @@ export default function Notifications() {
       ) : (
         <>
           <div className="notes-actions">
-            {hasUnread && <button className="chip" onClick={markAll}>Mark all as read</button>}
-            <button className="chip" onClick={clearAll}>Clear all</button>
+            {hasUnread && <button type="button" className="chip" onClick={markAll}>Mark all as read</button>}
+            <button type="button" className="chip" onClick={clearAll}>Clear all</button>
           </div>
           <ul className="notes">
             {items.map((n) => (
               <li key={n.id} className={"note" + (n.read ? "" : " unread")}>
-                <button className="note-main" onClick={() => open(n)}>
-                  <span className="note-icon" aria-hidden="true">{ICON[n.type] || ICON.system}</span>
+                <button type="button" className="note-main" onClick={() => open(n)}>
+                  <NotificationIcon type={n.type} />
                   <span className="note-text">
                     <strong>{n.title}</strong>
                     {n.body && <span>{n.body}</span>}
@@ -82,7 +86,14 @@ export default function Notifications() {
                   </span>
                   {!n.read && <span className="note-dot" aria-label="Unread" />}
                 </button>
-                <button className="note-x" onClick={() => remove(n)} aria-label={`Delete notification: ${n.title}`}>×</button>
+                <button
+                  type="button"
+                  className="note-x"
+                  onClick={() => remove(n)}
+                  aria-label={`Delete notification: ${n.title}`}
+                >
+                  <Icon name="close" size={16} />
+                </button>
               </li>
             ))}
           </ul>
