@@ -55,8 +55,13 @@ h1, h2, h3 { text-wrap: balance; }
   background: #fff;
   border-bottom: 1px solid var(--line);
 }
-.header.home-header .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; }
-.logo img { height: 34px; display: block; }
+.header.home-header .wrap { height: 60px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { display: inline-flex; align-items: center; flex: none; line-height: 0; }
+.logo img { display: block; height: 30px; width: auto; object-fit: contain; }
+@media (min-width: 720px) {
+  .header.home-header .wrap { height: 64px; }
+  .logo img { height: 36px; }
+}
 
 .header.inner-page-header {
   position: relative;
