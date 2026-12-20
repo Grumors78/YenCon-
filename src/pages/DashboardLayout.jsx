@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { api } from "../api.js";
+import CartLoader from "../components/CartLoader.jsx";
 import { Icon } from "../icons.jsx";
 
 export default function DashboardLayout() {
@@ -38,7 +39,7 @@ export default function DashboardLayout() {
         {error ? (
           <div className="empty"><h3>Could not load your shop</h3><p>{error}</p><button className="btn" onClick={load}>Try again</button></div>
         ) : shop === undefined ? (
-          <p className="state">Loading…</p>
+          <CartLoader label="Loading your shop…" />
         ) : (
           <Outlet context={{ shop, items, reload: load }} />
         )}

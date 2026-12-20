@@ -23,9 +23,16 @@ import DashProducts from "./pages/DashProducts.jsx";
 import DashAddProduct from "./pages/DashAddProduct.jsx";
 import DashProfile from "./pages/DashProfile.jsx";
 import { SavedProvider } from "./context/SavedContext.jsx";
-import { AuthProvider } from "./context/AuthContext.jsx";
+import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 import { NotificationsProvider } from "./context/NotificationsContext.jsx";
 import RequireRole from "./components/RequireRole.jsx";
+import CartLoader from "./components/CartLoader.jsx";
+
+function AuthTransitionOverlay() {
+  const { authTransition } = useAuth();
+  if (!authTransition) return null;
+  return <CartLoader overlay label={authTransition.label} sublabel={authTransition.sublabel} />;
+}
 
 function NotFound() {
   return (
@@ -79,6 +86,7 @@ export default function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <TabBar />
+      <AuthTransitionOverlay />
     </NotificationsProvider>
     </SavedProvider>
     </AuthProvider>

@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import CartLoader from "../components/CartLoader.jsx";
+import PasswordInput from "../components/PasswordInput.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function Auth({ mode }) {
@@ -29,6 +31,13 @@ export default function Auth({ mode }) {
 
   return (
     <main className="wrap auth">
+      {busy && (
+        <CartLoader
+          overlay
+          label={isSignup ? "Creating your account…" : "Signing you in…"}
+          sublabel="Please hold on a moment"
+        />
+      )}
       <form className="auth-card" onSubmit={onSubmit}>
         <h1>{isSignup ? "Create your account" : "Log in"}</h1>
         <p className="auth-sub">
@@ -51,9 +60,8 @@ export default function Auth({ mode }) {
 
         <label>
           Password
-          <input
+          <PasswordInput
             name="password"
-            type="password"
             required
             minLength={8}
             maxLength={72}

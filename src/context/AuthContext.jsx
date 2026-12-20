@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { api, getToken, setToken } from "../api.js";
 
 const AuthContext = createContext(null);
@@ -7,6 +7,10 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => !!getToken());
   const [shopLogo, setShopLogo] = useState(""); // sellers: their shop logo doubles as the profile picture
+  const [authTransition, setAuthTransition] = useState(null); // { label, sublabel } shown right after login/signup
+  const timerRef = useRef(null);
+
+  useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
   // Restore the session on page load.
   useEffect(() => {
@@ -25,18 +29,43 @@ export function AuthProvider({ children }) {
   }, [user?.id, user?.role]);
 
   const finish = (d) => { setToken(d.token); setUser(d.user); return d.user; };
+  const showEntering = (nextUser) => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    setAuthTransition({
+      label: nextUser?.role === "vendor" ? "Loading your shop…" : "Welcome to Yen Con",
+      sublabel: "Getting everything ready for you",
+    });
+    timerRef.current = setTimeout(() => {
+      setAuthTransition(null);
+      timerRef.current = null;
+    }, 1200);
+  };
 
   const value = {
     user,
     loading,
+    authTransition,
     shopLogo,
     setShopLogo,
     updateUser: (u) => setUser(u),
-    login: async (login, password) => finish(await api("/auth/login", { method: "POST", body: { login, password } })),
-    signup: async (fields) => finish(await api("/auth/signup", { method: "POST", body: fields })),
+    login: async (login, password) => {
+      const next = finish(await api("/auth/login", { method: "POST", body: { login, password } }));
+      showEntering(next);
+      return next;
+    },
+    signup: async (fields) => {
+      const next = finish(await api("/auth/signup", { method: "POST", body: fields }));
+      showEntering(next);
+      return next;
+    },
     changePassword: async (currentPassword, newPassword) =>
       finish(await api("/auth/change-password", { method: "POST", body: { currentPassword, newPassword } })),
-    logout: () => { setToken(null); setUser(null); },
+    logout: () => {
+      if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
+      setAuthTransition(null);
+      setToken(null);
+      setUser(null);
+    },
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

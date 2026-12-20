@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { api } from "../api.js";
+import PasswordInput from "../components/PasswordInput.jsx";
 
 export default function ResetPassword() {
   const [params] = useSearchParams();
@@ -52,8 +53,8 @@ export default function ResetPassword() {
     <main className="wrap auth">
       <form className="auth-card" onSubmit={onSubmit}>
         <h1>Choose a new password</h1>
-        <label>New password<input name="password" type="password" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
-        <label>Repeat new password<input name="again" type="password" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
+        <label>New password<PasswordInput name="password" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
+        <label>Repeat new password<PasswordInput name="again" required minLength={8} maxLength={72} autoComplete="new-password" /></label>
         {error && (
           <p className="form-error" role="alert">
             {error} {/invalid or has expired/.test(error) && <Link className="verified" to="/forgot-password">Get a new link</Link>}
