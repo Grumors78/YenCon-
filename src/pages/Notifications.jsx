@@ -53,7 +53,15 @@ export default function Notifications() {
 
   return (
     <main className="wrap page-pad notes-page">
-      <h1>Notifications</h1>
+      <div className="notes-head">
+        <h1>Notifications</h1>
+        {items && items.length > 0 && (
+          <div className="notes-actions">
+            {hasUnread && <button type="button" className="chip" onClick={markAll}>Mark all as read</button>}
+            <button type="button" className="chip" onClick={clearAll}>Clear all</button>
+          </div>
+        )}
+      </div>
       {error ? (
         <p className="form-error" role="alert">
           {error} <button className="chip" onClick={load}>Try again</button>
@@ -69,12 +77,7 @@ export default function Notifications() {
           <Link className="btn" to="/">Browse products</Link>
         </div>
       ) : (
-        <>
-          <div className="notes-actions">
-            {hasUnread && <button type="button" className="chip" onClick={markAll}>Mark all as read</button>}
-            <button type="button" className="chip" onClick={clearAll}>Clear all</button>
-          </div>
-          <ul className="notes">
+        <ul className="notes">
             {items.map((n) => (
               <li key={n.id} className={"note" + (n.read ? "" : " unread")}>
                 <button type="button" className="note-main" onClick={() => open(n)}>
@@ -97,7 +100,6 @@ export default function Notifications() {
               </li>
             ))}
           </ul>
-        </>
       )}
     </main>
   );

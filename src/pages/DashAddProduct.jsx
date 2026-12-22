@@ -92,117 +92,125 @@ export default function DashAddProduct() {
         <p className="meta">Clear photos and a good description help you sell faster.</p>
       </div>
 
-      <form className="form" onSubmit={onSubmit}>
-        <div className="field-block">
-          <span className="label-text">Photos</span>
-          <input
-            ref={fileRef}
-            className="sr-only"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            multiple
-            onChange={onPick}
-            disabled={photos.length >= MAX_PHOTOS || busy}
-          />
-          <div className="photo-slots">
-            {photos.map((p, i) => (
-              <div key={p.url} className="preview">
-                <img src={p.url} alt={`Photo ${i + 1}`} />
+      <form className="form form-grid-2" onSubmit={onSubmit}>
+        <div className="form-col-side">
+          <div className="field-block">
+            <span className="label-text">Photos</span>
+            <input
+              ref={fileRef}
+              className="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              multiple
+              onChange={onPick}
+              disabled={photos.length >= MAX_PHOTOS || busy}
+            />
+            <div className="photo-slots">
+              {photos.map((p, i) => (
+                <div key={p.url} className="preview">
+                  <img src={p.url} alt={`Photo ${i + 1}`} />
+                  <button
+                    type="button"
+                    onClick={() => setPhotos((cur) => cur.filter((x) => x.url !== p.url))}
+                    aria-label={`Remove photo ${i + 1}`}
+                  >
+                    <Icon name="close" size={14} />
+                  </button>
+                </div>
+              ))}
+              {Array.from({ length: openSlots }, (_, i) => (
                 <button
+                  key={`add-${i}`}
                   type="button"
-                  onClick={() => setPhotos((cur) => cur.filter((x) => x.url !== p.url))}
-                  aria-label={`Remove photo ${i + 1}`}
+                  className="photo-add-slot"
+                  disabled={busy}
+                  onClick={() => fileRef.current?.click()}
                 >
-                  <Icon name="close" size={14} />
+                  <span className="slot-plus" aria-hidden="true">
+                    <Icon name="plus" size={16} />
+                  </span>
+                  <span>Add</span>
                 </button>
-              </div>
-            ))}
-            {Array.from({ length: openSlots }, (_, i) => (
-              <button
-                key={`add-${i}`}
-                type="button"
-                className="photo-add-slot"
-                disabled={busy}
-                onClick={() => fileRef.current?.click()}
-              >
-                <span className="slot-plus" aria-hidden="true">
-                  <Icon name="plus" size={16} />
-                </span>
-                <span>Add</span>
-              </button>
-            ))}
+              ))}
+            </div>
+            <span className="field-hint">Up to {MAX_PHOTOS} photos. The first one is the cover.</span>
           </div>
-          <span className="field-hint">Up to {MAX_PHOTOS} photos. The first one is the cover.</span>
+
+          <div className="toggle-row">
+            <div>
+              <strong>Available to order</strong>
+              <span className="field-hint">Turn off if it is sold out.</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={available}
+              aria-label="Available to order"
+              className={"switch" + (available ? " on" : "")}
+              onClick={() => setAvailable((v) => !v)}
+            >
+              <span className="switch-thumb" />
+            </button>
+          </div>
         </div>
 
-        <label>
-          Product title
-          <input
-            name="title"
-            required
-            minLength={2}
-            maxLength={80}
-            placeholder="e.g. Ankara shirt (men)"
-            defaultValue={editing?.title}
-          />
-        </label>
+        <div className="form-col-main">
+          <label>
+            Product title
+            <input
+              name="title"
+              required
+              minLength={2}
+              maxLength={80}
+              placeholder="e.g. Ankara shirt (men)"
+              defaultValue={editing?.title}
+            />
+          </label>
 
-        <label>
-          Price (₦)
-          <input
-            name="price"
-            type="number"
-            min="1"
-            step="1"
-            required
-            inputMode="numeric"
-            placeholder="0.00"
-            defaultValue={editing?.price}
-          />
-        </label>
+          <div className="form-pair">
+            <label>
+              Price (₦)
+              <input
+                name="price"
+                type="number"
+                min="1"
+                step="1"
+                required
+                inputMode="numeric"
+                placeholder="0.00"
+                defaultValue={editing?.price}
+              />
+            </label>
 
-        <label>
-          Category
-          <select name="category" required defaultValue={editing?.category || ""}>
-            <option value="" disabled>Choose one</option>
-            {categories.map((c) => <option key={c}>{c}</option>)}
-          </select>
-        </label>
-
-        <label>
-          Description
-          <textarea
-            name="description"
-            rows={4}
-            maxLength={500}
-            placeholder="Size, material, colours, delivery..."
-            defaultValue={editing?.description}
-          />
-        </label>
-
-        <div className="toggle-row">
-          <div>
-            <strong>Available to order</strong>
-            <span className="field-hint">Turn off if it is sold out.</span>
+            <label>
+              Category
+              <select name="category" required defaultValue={editing?.category || ""}>
+                <option value="" disabled>Choose one</option>
+                {categories.map((c) => <option key={c}>{c}</option>)}
+              </select>
+            </label>
           </div>
-          <button
-            type="button"
-            role="switch"
-            aria-checked={available}
-            aria-label="Available to order"
-            className={"switch" + (available ? " on" : "")}
-            onClick={() => setAvailable((v) => !v)}
-          >
-            <span className="switch-thumb" />
-          </button>
+
+          <label>
+            Description
+            <textarea
+              name="description"
+              rows={5}
+              maxLength={500}
+              placeholder="Size, material, colours, delivery..."
+              defaultValue={editing?.description}
+            />
+          </label>
+
+          {error && <p className="form-error" role="alert">{error}</p>}
+
+          <div className="form-actions-row">
+            <button className="btn full" type="submit" disabled={busy}>
+              {busy ? "Saving…" : editing ? "Save changes" : "Publish product"}
+            </button>
+            <Link className="btn ghost full" to="/dashboard/products">Cancel</Link>
+          </div>
         </div>
-
-        {error && <p className="form-error" role="alert">{error}</p>}
-
-        <button className="btn full" type="submit" disabled={busy}>
-          {busy ? "Saving…" : editing ? "Save changes" : "Publish product"}
-        </button>
-        <Link className="btn ghost full" to="/dashboard/products">Cancel</Link>
       </form>
     </>
   );

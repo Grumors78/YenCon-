@@ -12,6 +12,7 @@ export default function ShopForm({
   submitLabel = "Save changes",
   savedMessage = "Changes saved.",
   showVerification = false,
+  splitDesktop = false,
 }) {
   const fileRef = useRef(null);
   const [logo, setLogo] = useState({ url: shop?.logo || "", file: null });
@@ -58,74 +59,80 @@ export default function ShopForm({
   const initial = ((shop?.shop || "Y").trim()[0] || "Y").toUpperCase();
 
   return (
-    <form className="form" onSubmit={onSubmit} onChange={() => setDone(false)}>
-      <div className="logo-picker">
-        {logo.url ? (
-          <img className="logo-preview" src={logo.file ? logo.url : thumb(logo.url, 150)} alt="Shop logo preview" />
-        ) : (
-          <div className="shop-logo" style={{ background: colorFor(shop?.shop || "Yen Con") }} aria-hidden="true">
-            {initial}
+    <form className={"form" + (splitDesktop ? " form-grid-2 shop-form-split" : "")} onSubmit={onSubmit} onChange={() => setDone(false)}>
+      <div className="form-col-side">
+        <div className="logo-picker">
+          {logo.url ? (
+            <img className="logo-preview" src={logo.file ? logo.url : thumb(logo.url, 150)} alt="Shop logo preview" />
+          ) : (
+            <div className="shop-logo" style={{ background: colorFor(shop?.shop || "Yen Con") }} aria-hidden="true">
+              {initial}
+            </div>
+          )}
+          <div className="logo-picker-meta">
+            <input
+              ref={fileRef}
+              className="sr-only"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              onChange={onLogo}
+              disabled={busy}
+            />
+            <button type="button" className="act-pill" disabled={busy} onClick={() => fileRef.current?.click()}>
+              Change logo
+            </button>
+            <span className="field-hint">A square image works best.</span>
+          </div>
+        </div>
+
+        {showVerification && (
+          <div className="verify-row">
+            <strong>Verification</strong>
+            <span className={"status " + (shop?.verified ? "ok" : "out")}>
+              {shop?.verified ? "Verified" : "Pending review"}
+            </span>
           </div>
         )}
-        <div className="logo-picker-meta">
-          <input
-            ref={fileRef}
-            className="sr-only"
-            type="file"
-            accept="image/jpeg,image/png,image/webp"
-            onChange={onLogo}
-            disabled={busy}
-          />
-          <button type="button" className="act-pill" disabled={busy} onClick={() => fileRef.current?.click()}>
-            Change logo
-          </button>
-          <span className="field-hint">A square image works best.</span>
-        </div>
       </div>
 
-      {showVerification && (
-        <div className="verify-row">
-          <strong>Verification</strong>
-          <span className={"status " + (shop?.verified ? "ok" : "out")}>
-            {shop?.verified ? "Verified" : "Pending review"}
-          </span>
+      <div className="form-col-main">
+        <label>
+          Shop name
+          <input name="shop" required minLength={2} maxLength={60} placeholder="Your shop name" defaultValue={shop?.shop} />
+        </label>
+
+        <div className="form-pair">
+          <label>
+            Town
+            <select name="town" required defaultValue={shop?.town || ""}>
+              <option value="" disabled>Choose your town</option>
+              {towns.map((t) => <option key={t}>{t}</option>)}
+            </select>
+          </label>
+
+          <label>
+            WhatsApp number
+            <input
+              name="whatsapp"
+              required
+              inputMode="numeric"
+              pattern="[0-9+ ]{10,16}"
+              placeholder="2348012345678"
+              defaultValue={shop?.whatsapp}
+            />
+          </label>
         </div>
-      )}
+        <span className="field-hint">Customers chat with you on WhatsApp. Use the country code, with no plus sign.</span>
 
-      <label>
-        Shop name
-        <input name="shop" required minLength={2} maxLength={60} placeholder="Your shop name" defaultValue={shop?.shop} />
-      </label>
+        <label>
+          About your shop
+          <textarea name="description" rows={4} maxLength={300} placeholder="Tell buyers what you sell..." defaultValue={shop?.description} />
+        </label>
 
-      <label>
-        Town
-        <select name="town" required defaultValue={shop?.town || ""}>
-          <option value="" disabled>Choose your town</option>
-          {towns.map((t) => <option key={t}>{t}</option>)}
-        </select>
-      </label>
-
-      <label>
-        WhatsApp number
-        <input
-          name="whatsapp"
-          required
-          inputMode="numeric"
-          pattern="[0-9+ ]{10,16}"
-          placeholder="2348012345678"
-          defaultValue={shop?.whatsapp}
-        />
-        <span className="field-hint">Customers chat with you here. Use the country code, with no plus sign.</span>
-      </label>
-
-      <label>
-        About your shop
-        <textarea name="description" rows={3} maxLength={300} placeholder="Tell buyers what you sell..." defaultValue={shop?.description} />
-      </label>
-
-      {error && <p className="form-error" role="alert">{error}</p>}
-      <button className="btn full" type="submit" disabled={busy}>{busy ? "Saving…" : submitLabel}</button>
-      {done && <p className="form-ok" role="status">{savedMessage}</p>}
+        {error && <p className="form-error" role="alert">{error}</p>}
+        <button className="btn full" type="submit" disabled={busy}>{busy ? "Saving…" : submitLabel}</button>
+        {done && <p className="form-ok" role="status">{savedMessage}</p>}
+      </div>
     </form>
   );
 }

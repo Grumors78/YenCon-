@@ -34,29 +34,31 @@ export default function Vendor() {
   return (
     <main className="wrap detail">
       <section className="shop-head">
-        <div className="shop-id">
-          {v.logo ? (
-            <img className="logo-preview" src={thumb(v.logo, 140)} alt="" />
-          ) : (
-            <div className="shop-logo" style={{ background: colorFor(v.shop) }} aria-hidden="true">
-              {v.shop[0]}
-            </div>
-          )}
-          <div className="shop-id-text">
-            <h1>{v.shop}</h1>
-            {v.verified && (
-              <span className="vtag">
-                <Icon name="check" size={14} /> Verified seller
-              </span>
+        <div className="shop-head-main">
+          <div className="shop-id">
+            {v.logo ? (
+              <img className="logo-preview" src={thumb(v.logo, 140)} alt="" />
+            ) : (
+              <div className="shop-logo" style={{ background: colorFor(v.shop) }} aria-hidden="true">
+                {v.shop[0]}
+              </div>
             )}
-            <p className="meta loc">
-              <Icon name="pin" size={14} /> {v.town}
-              {!prods.loading && ` · ${items.length} ${items.length === 1 ? "product" : "products"}`}
-            </p>
+            <div className="shop-id-text">
+              <h1>{v.shop}</h1>
+              {v.verified && (
+                <span className="vtag">
+                  <Icon name="check" size={14} /> Verified seller
+                </span>
+              )}
+              <p className="meta loc num">
+                <Icon name="pin" size={14} /> {v.town}
+                {!prods.loading && ` · ${items.length} ${items.length === 1 ? "product" : "products"}`}
+              </p>
+            </div>
           </div>
+          {v.description && <p className="shop-desc">{v.description}</p>}
         </div>
-        {v.description && <p className="shop-desc">{v.description}</p>}
-        <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">
+        <a className="btn wa shop-wa-btn" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">
           <Icon name="chat" size={18} /> Chat with seller
         </a>
       </section>

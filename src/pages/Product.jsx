@@ -33,7 +33,7 @@ export default function Product() {
   return (
     <main className="wrap detail product-page">
       <div className="detail-grid">
-        <div>
+        <div className="detail-gallery">
           <div className="detail-img" style={{ background: colorFor(product.title) }}>
             {product.images[pic] ? <img src={thumb(product.images[pic], 900)} alt={product.title} /> : <span aria-hidden="true">{product.title[0]}</span>}
             <SaveButton id={product.id} className="save-btn big" size={22} />
@@ -78,10 +78,16 @@ export default function Product() {
       </div>
 
       {more.length > 0 && (
-        <>
-          <h2 className="section-title">More in {product.category}</h2>
+        <section className="detail-more">
+          <div className="section-head">
+            <h2 className="section-title">More in {product.category}</h2>
+            <Link to={`/category/${encodeURIComponent(product.category)}`} className="section-link dt-only">
+              <span>See all</span>
+              <Icon name="arrowRight" size={16} />
+            </Link>
+          </div>
           <div className="grid">{more.map((p) => <ProductCard key={p.id} product={p} />)}</div>
-        </>
+        </section>
       )}
     </main>
   );

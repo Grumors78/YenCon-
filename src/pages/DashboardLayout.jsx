@@ -4,7 +4,7 @@ import { api } from "../api.js";
 import CartLoader from "../components/CartLoader.jsx";
 import { Icon } from "../icons.jsx";
 
-export default function DashboardLayout() {
+export default function DashboardLayout({ onShopLoaded }) {
   const [shop, setShop] = useState(undefined); // undefined = still loading, null = no shop yet
   const [items, setItems] = useState([]);
   const [error, setError] = useState("");
@@ -13,12 +13,13 @@ export default function DashboardLayout() {
     try {
       const [s, p] = await Promise.all([api("/vendors/me"), api("/products/mine")]);
       setShop(s.vendor);
+      onShopLoaded?.(s.vendor?.id || null);
       setItems(p.items);
       setError("");
     } catch (e) {
       setError(e.message);
     }
-  }, []);
+  }, [onShopLoaded]);
   useEffect(() => { load(); }, [load]);
 
   useEffect(() => {

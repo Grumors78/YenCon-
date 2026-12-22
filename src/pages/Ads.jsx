@@ -10,9 +10,17 @@ export default function Ads() {
   const items = (data?.items || []).filter((p) => p.promoted === true);
 
   return (
-    <main className="wrap page-pad">
-      <h1>Ads</h1>
-      <p className="meta">Featured products from sellers in your state.</p>
+    <main className="wrap page-pad ads-page">
+      <div className="ads-header-row">
+        <div>
+          <h1>Ads</h1>
+          <p className="meta">Featured products from sellers in your state.</p>
+        </div>
+        <section className="ad-note dt-ad-note">
+          <h2>Want your product featured?</h2>
+          <p>Reach more buyers across Bayelsa. Contact the Yen Con team to get your best products shown here.</p>
+        </section>
+      </div>
 
       {error ? (
         <div className="empty"><h3>Could not load ads</h3><p>{error}</p><button className="btn" onClick={reload}>Try again</button></div>
@@ -26,14 +34,14 @@ export default function Ads() {
           {data.pages > 1 && (
             <div className="pager">
               <button className="chip" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</button>
-              <span className="meta">Page {data.page} of {data.pages}</span>
+              <span className="meta num">Page {data.page} of {data.pages}</span>
               <button className="chip" disabled={page >= data.pages} onClick={() => setPage(page + 1)}>Next</button>
             </div>
           )}
         </>
       )}
 
-      <section className="ad-note">
+      <section className="ad-note mobile-only-note">
         <h2>Want your product featured?</h2>
         <p>Sellers can have their best products shown here to reach more buyers. Contact the Yen Con team to get yours featured.</p>
       </section>

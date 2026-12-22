@@ -50,61 +50,66 @@ export default function Support() {
 
   return (
     <main className="wrap support">
-      <h1>Help &amp; support</h1>
+      <div className="dash-head support-head">
+        <h1>Help &amp; support</h1>
+        <p className="meta">Reach the Yen Con team on WhatsApp or send us an email message.</p>
+      </div>
 
-      <section className="support-card">
-        <h2>Chat with us on WhatsApp</h2>
-        <p className="meta">The quickest way to get help. Tap the button and your message is ready to send.</p>
-        <a className="btn wa full" href={supportWhatsAppLink()} target="_blank" rel="noopener noreferrer">
-          <Icon name="chat" size={18} /> Chat on WhatsApp
-        </a>
-      </section>
+      <div className="support-grid">
+        <section className="support-card support-wa-card">
+          <h2>Chat with us on WhatsApp</h2>
+          <p className="meta">The quickest way to get help. Tap the button and your message is ready to send.</p>
+          <a className="btn wa full" href={supportWhatsAppLink()} target="_blank" rel="noopener noreferrer">
+            <Icon name="chat" size={18} /> Chat on WhatsApp
+          </a>
+        </section>
 
-      <form className="support-card auth-card" onSubmit={onSubmit}>
-        <h2>Or send us a message</h2>
-        <p className="meta">We will reply by email.</p>
+        <form className="support-card auth-card" onSubmit={onSubmit}>
+          <h2>Or send us a message</h2>
+          <p className="meta">We will reply by email.</p>
 
-        {!user && (
+          {!user && (
+            <label>
+              Your name
+              <input name="name" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" />
+            </label>
+          )}
+          {!user?.email && (
+            <label>
+              Email address
+              <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
+              <span className="hint">{user ? "Your account has no email yet, so tell us where to reply." : "This is where we'll send our reply."}</span>
+            </label>
+          )}
           <label>
-            Your name
-            <input name="name" required minLength={2} maxLength={80} autoComplete="name" placeholder="Your name" />
+            What is it about?
+            <select name="category" required defaultValue="">
+              <option value="" disabled>Choose one</option>
+              {SUPPORT_TOPICS.map((t) => <option key={t}>{t}</option>)}
+            </select>
           </label>
-        )}
-        {!user?.email && (
           <label>
-            Email address
-            <input name="email" type="email" required maxLength={120} autoComplete="email" placeholder="you@example.com" />
-            <span className="hint">{user ? "Your account has no email yet, so tell us where to reply." : "This is where we'll send our reply."}</span>
+            Subject
+            <input name="subject" required minLength={3} maxLength={100} placeholder="Short summary" />
           </label>
-        )}
-        <label>
-          What is it about?
-          <select name="category" required defaultValue="">
-            <option value="" disabled>Choose one</option>
-            {SUPPORT_TOPICS.map((t) => <option key={t}>{t}</option>)}
-          </select>
-        </label>
-        <label>
-          Subject
-          <input name="subject" required minLength={3} maxLength={100} placeholder="Short summary" />
-        </label>
-        <label>
-          Message
-          <textarea
-            name="message"
-            required
-            minLength={10}
-            maxLength={2000}
-            placeholder="Tell us a bit more"
-            onChange={(e) => setLength(e.target.value.length)}
-          />
-          <span className="hint right num">{length}/2000</span>
-        </label>
-        <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+          <label>
+            Message
+            <textarea
+              name="message"
+              required
+              minLength={10}
+              maxLength={2000}
+              placeholder="Tell us a bit more"
+              onChange={(e) => setLength(e.target.value.length)}
+            />
+            <span className="hint right num">{length}/2000</span>
+          </label>
+          <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
 
-        {error && <p className="form-error" role="alert">{error}</p>}
-        <button className="btn full" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
-      </form>
+          {error && <p className="form-error" role="alert">{error}</p>}
+          <button className="btn full" type="submit" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+        </form>
+      </div>
     </main>
   );
 }

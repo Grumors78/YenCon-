@@ -25,12 +25,15 @@ export default function DashOverview() {
 
   return (
     <>
-      <div className="dash-head">
-        <h1>Seller dashboard</h1>
-        <p className="meta">{shop.shop}{shop.verified ? " · Verified" : ""}</p>
+      <div className="dash-topbar-row">
+        <div className="dash-head">
+          <h1>Seller dashboard</h1>
+          <p className="meta">{shop.shop}{shop.verified ? " · Verified" : ""}</p>
+        </div>
+        <Link className="btn dash-primary-cta" to="/dashboard/products/new">
+          <Icon name="plus" size={18} /> Add a product
+        </Link>
       </div>
-
-      <Link className="btn full" to="/dashboard/products/new">Add a product</Link>
 
       {!shop.verified && (
         <div className="verify-banner" role="status">

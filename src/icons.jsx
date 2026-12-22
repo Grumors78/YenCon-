@@ -29,6 +29,11 @@ const PATHS = {
   bell: (<><path d="M18 10a6 6 0 1 0-12 0c0 5-2 6.5-2 6.5h16S18 15 18 10Z" /><path d="M10 19.5a2.2 2.2 0 0 0 4 0" /></>),
   eye: (<><path d="M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Z" /><circle cx="12" cy="12" r="2.8" /></>),
   eyeOff: (<><path d="M10.6 5.7A9.4 9.4 0 0 1 12 5.5c6 0 9.5 6.5 9.5 6.5a17.2 17.2 0 0 1-3.2 4.1" /><path d="M6.4 6.9A16.8 16.8 0 0 0 2.5 12s3.5 6.5 9.5 6.5a9.4 9.4 0 0 0 3.7-.7" /><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" /><path d="m3.5 3.5 17 17" /></>),
+  sidebarCollapse: (<><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M9.5 4v16" /><path d="m16 9.5-2.5 2.5L16 14.5" /></>),
+  sidebarExpand: (<><rect x="3.5" y="4" width="17" height="16" rx="2.5" /><path d="M9.5 4v16" /><path d="m13.5 9.5 2.5 2.5-2.5 2.5" /></>),
+  help: (<><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.7" /><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none" /></>),
+  arrowRight: (<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>),
+  external: (<><path d="M14 4h6v6" /><path d="M20 4 10.5 13.5" /><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5" /></>),
 };
 
 export function Icon({ name, size = 24, filled = false, className = "" }) {

@@ -1,7 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Routes, Route, Link, useLocation, useNavigationType } from "react-router-dom";
 import Header from "./components/Header.jsx";
 import TabBar from "./components/TabBar.jsx";
+import DesktopSidebar from "./components/DesktopSidebar.jsx";
+import DesktopTopBar from "./components/DesktopTopBar.jsx";
+import DesktopFooter from "./components/DesktopFooter.jsx";
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
 import Vendor from "./pages/Vendor.jsx";
@@ -28,6 +31,9 @@ import { NotificationsProvider } from "./context/NotificationsContext.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import CartLoader from "./components/CartLoader.jsx";
 
+const SIDEBAR_KEY = "yencon.sidebarCollapsed";
+const AUTH_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password"];
+
 function AuthTransitionOverlay() {
   const { authTransition } = useAuth();
   if (!authTransition) return null;
@@ -52,43 +58,83 @@ function ScrollToTop() {
   return null;
 }
 
+function AppShell() {
+  const { pathname } = useLocation();
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(() => {
+    try { return window.localStorage.getItem(SIDEBAR_KEY) === "1"; } catch { return false; }
+  });
+  const [vendorShopId, setVendorShopId] = useState(null);
+
+  useEffect(() => {
+    try { window.localStorage.setItem(SIDEBAR_KEY, sidebarCollapsed ? "1" : "0"); } catch {}
+  }, [sidebarCollapsed]);
+
+  const normalized = pathname.replace(/\/+$/, "") || "/";
+  const isDashboard = normalized.startsWith("/dashboard");
+  const isAuthPage = AUTH_PATHS.includes(normalized);
+  const showFooter = !isDashboard && !isAuthPage;
+
+  return (
+    <div className={"app-shell" + (sidebarCollapsed ? " is-collapsed" : "") + (isDashboard ? " is-dashboard" : "")}>
+      <ScrollToTop />
+      <DesktopSidebar collapsed={sidebarCollapsed} vendorShopId={vendorShopId} />
+      <div className="app-content">
+        <DesktopTopBar
+          collapsed={sidebarCollapsed}
+          onToggleSidebar={() => setSidebarCollapsed((v) => !v)}
+        />
+        <Header />
+        <div className="app-main">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/product/:id" element={<Product />} />
+            <Route path="/vendor/:id" element={<Vendor />} />
+            <Route path="/saved" element={<Saved />} />
+            <Route path="/notifications" element={<RequireRole roles={["customer", "vendor", "admin"]}><Notifications /></RequireRole>} />
+            <Route path="/support" element={<Support />} />
+            <Route path="/categories" element={<Categories />} />
+            <Route path="/category/:name" element={<Category />} />
+            <Route path="/ads" element={<Ads />} />
+            <Route path="/sell" element={<Sell />} />
+            <Route path="/account" element={<Account />} />
+            <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
+            <Route path="/login" element={<Auth mode="login" />} />
+            <Route path="/signup" element={<Auth mode="signup" />} />
+            <Route path="/forgot-password" element={<ForgotPassword />} />
+            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route
+              path="/dashboard"
+              element={
+                <RequireRole roles={["vendor"]} fallback="/sell">
+                  <DashboardLayout onShopLoaded={setVendorShopId} />
+                </RequireRole>
+              }
+            >
+              <Route index element={<DashOverview />} />
+              <Route path="products" element={<DashProducts />} />
+              <Route path="products/new" element={<DashAddProduct />} />
+              <Route path="products/:id/edit" element={<DashAddProduct />} />
+              <Route path="profile" element={<DashProfile />} />
+            </Route>
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </div>
+        {showFooter && <DesktopFooter />}
+        <TabBar />
+      </div>
+      <AuthTransitionOverlay />
+    </div>
+  );
+}
+
 export default function App() {
   return (
     <AuthProvider>
-    <SavedProvider>
-    <NotificationsProvider>
-      <ScrollToTop />
-      <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/product/:id" element={<Product />} />
-        <Route path="/vendor/:id" element={<Vendor />} />
-        <Route path="/saved" element={<Saved />} />
-        <Route path="/notifications" element={<RequireRole roles={["customer", "vendor", "admin"]}><Notifications /></RequireRole>} />
-        <Route path="/support" element={<Support />} />
-        <Route path="/categories" element={<Categories />} />
-        <Route path="/category/:name" element={<Category />} />
-        <Route path="/ads" element={<Ads />} />
-        <Route path="/sell" element={<Sell />} />
-        <Route path="/account" element={<Account />} />
-        <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
-        <Route path="/login" element={<Auth mode="login" />} />
-        <Route path="/signup" element={<Auth mode="signup" />} />
-        <Route path="/forgot-password" element={<ForgotPassword />} />
-        <Route path="/reset-password" element={<ResetPassword />} />
-        <Route path="/dashboard" element={<RequireRole roles={["vendor"]} fallback="/sell"><DashboardLayout /></RequireRole>}>
-          <Route index element={<DashOverview />} />
-          <Route path="products" element={<DashProducts />} />
-          <Route path="products/new" element={<DashAddProduct />} />
-          <Route path="products/:id/edit" element={<DashAddProduct />} />
-          <Route path="profile" element={<DashProfile />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
-      </Routes>
-      <TabBar />
-      <AuthTransitionOverlay />
-    </NotificationsProvider>
-    </SavedProvider>
+      <SavedProvider>
+        <NotificationsProvider>
+          <AppShell />
+        </NotificationsProvider>
+      </SavedProvider>
     </AuthProvider>
   );
 }

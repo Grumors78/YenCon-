@@ -7,10 +7,14 @@ export default function DashProfile() {
   const { setShopLogo } = useAuth();
   return (
     <>
-      <h1>Shop settings</h1>
+      <div className="dash-head">
+        <h1>Shop settings</h1>
+        <p className="meta">Keep your logo, WhatsApp contact, and shop bio up to date.</p>
+      </div>
       <ShopForm
         shop={shop}
         showVerification
+        splitDesktop
         submitLabel="Save changes"
         onSaved={async (_res, logoUrl) => {
           await reload();
