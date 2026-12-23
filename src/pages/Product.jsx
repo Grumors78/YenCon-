@@ -6,6 +6,7 @@ import { naira, colorFor, thumb } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 import { Icon } from "../icons.jsx";
 import SaveButton from "../components/SaveButton.jsx";
+import ShareButton from "../components/ShareButton.jsx";
 
 export default function Product() {
   const { id } = useParams();
@@ -72,6 +73,15 @@ export default function Product() {
           <p className="meta">Agree on price, delivery and payment directly with the vendor.</p>
           <div className="action-bar">
             <SaveButton id={product.id} className="save-btn" size={22} />
+            <ShareButton
+              type="product"
+              id={product.id}
+              title={product.title}
+              text={`Check out "${product.title}" (${naira(product.price)}) on Yen Con`}
+              iconOnly
+              className="share-btn"
+              size={20}
+            />
             <a className="btn wa" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer"><Icon name="chat" size={20} /> Chat on WhatsApp to order</a>
           </div>
         </div>

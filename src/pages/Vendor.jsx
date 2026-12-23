@@ -4,6 +4,7 @@ import { ProductGridSkeleton, ShopHeadSkeleton } from "../components/Skeletons.j
 import { colorFor, thumb } from "../lib.js";
 import { Icon } from "../icons.jsx";
 import { useFetch } from "../useFetch.js";
+import ShareButton from "../components/ShareButton.jsx";
 
 export default function Vendor() {
   const { id } = useParams();
@@ -58,9 +59,20 @@ export default function Vendor() {
           </div>
           {v.description && <p className="shop-desc">{v.description}</p>}
         </div>
-        <a className="btn wa shop-wa-btn" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">
-          <Icon name="chat" size={18} /> Chat with seller
-        </a>
+        <div className="shop-head-actions">
+          <a className="btn wa shop-wa-btn" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">
+            <Icon name="chat" size={18} /> Chat with seller
+          </a>
+          <ShareButton
+            type="shop"
+            id={v.id}
+            title={v.shop}
+            text={`Check out ${v.shop} on Yen Con`}
+            label="Share shop"
+            className="btn ghost shop-share-btn"
+            size={18}
+          />
+        </div>
       </section>
 
       <h2 className="section-title">Products from {v.shop}</h2>

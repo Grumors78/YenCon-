@@ -1,6 +1,7 @@
 import { Link, useOutletContext } from "react-router-dom";
 import { Icon } from "../icons.jsx";
-import { colorFor, thumb } from "../lib.js";
+import { naira, colorFor, thumb } from "../lib.js";
+import ShareButton, { ShareLinkBox } from "../components/ShareButton.jsx";
 
 export default function DashOverview() {
   const { shop, items } = useOutletContext();
@@ -15,12 +16,11 @@ export default function DashOverview() {
     );
   }
 
-  const stats = shop.stats || {};
-  const viewsThisWeek = stats.viewsThisWeek ?? items.reduce((s, p) => s + (p.views || 0), 0);
-  const savesCount = stats.saves ?? 0;
-  const chatsCount = stats.whatsappChats ?? 0;
-  const topProducts = [...items]
-    .sort((a, b) => (b.views || 0) - (a.views || 0))
+  const inStockCount = items.filter((p) => !p.soldOut && !p.hidden).length;
+  const soldOutCount = items.filter((p) => p.soldOut).length;
+  const promotedCount = items.filter((p) => p.promoted).length;
+  const recentProducts = [...items]
+    .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
     .slice(0, 3);
 
   return (
@@ -53,44 +53,67 @@ export default function DashOverview() {
           <span>Products</span>
         </div>
         <div className="stat">
-          <strong className="num">{viewsThisWeek}</strong>
-          <span>Views this week</span>
+          <strong className="num">{inStockCount}</strong>
+          <span>In stock</span>
         </div>
         <div className="stat">
-          <strong className="num">{savesCount}</strong>
-          <span>Saves</span>
+          <strong className="num">{soldOutCount}</strong>
+          <span>Sold out</span>
         </div>
         <div className="stat">
-          <strong className="num">{chatsCount}</strong>
-          <span>WhatsApp chats</span>
+          <strong className="num">{promotedCount}</strong>
+          <span>Promoted</span>
         </div>
       </div>
 
+      <ShareLinkBox
+        type="shop"
+        id={shop.id}
+        title={shop.shop}
+        description="Share this link on WhatsApp or social media so buyers can jump straight to your shop."
+        previewTo={`/vendor/${shop.id}`}
+      />
+
       <section className="top-products">
-        <h2 className="section-title">Top products</h2>
-        {topProducts.length === 0 ? (
+        <h2 className="section-title">Recent products</h2>
+        {recentProducts.length === 0 ? (
           <div className="dash-empty-card">
-            <p className="meta">Your most-viewed products will appear here once you list items.</p>
+            <p className="meta">Your products will appear here once you list items.</p>
           </div>
         ) : (
           <ul className="top-list">
-            {topProducts.map((p) => (
-              <li key={p.id}>
-                <Link to={`/dashboard/products/${p.id}/edit`} className="top-item">
-                  {p.images?.[0] ? (
-                    <img className="thumb sm" src={thumb(p.images[0], 120)} alt="" />
-                  ) : (
-                    <div className="thumb sm initial" style={{ background: colorFor(p.title) }} aria-hidden="true">
-                      {p.title[0]}
-                    </div>
-                  )}
-                  <span className="top-item-text">
-                    <strong>{p.title}</strong>
-                    <span className="meta num">{p.views || 0} {(p.views || 0) === 1 ? "view" : "views"}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
+            {recentProducts.map((p) => {
+              const statusClass = p.hidden ? "hidden" : p.soldOut ? "out" : "ok";
+              const statusLabel = p.hidden ? "Hidden by Yen Con" : p.soldOut ? "Sold out" : "In stock";
+              return (
+                <li key={p.id} className="top-item-row">
+                  <Link to={`/dashboard/products/${p.id}/edit`} className="top-item">
+                    {p.images?.[0] ? (
+                      <img className="thumb sm" src={thumb(p.images[0], 120)} alt="" />
+                    ) : (
+                      <div className="thumb sm initial" style={{ background: colorFor(p.title) }} aria-hidden="true">
+                        {p.title[0]}
+                      </div>
+                    )}
+                    <span className="top-item-text">
+                      <strong>{p.title}</strong>
+                      <span className="meta num">
+                        {naira(p.price)} · <span className={`status ${statusClass}`}>{statusLabel}</span>
+                      </span>
+                    </span>
+                  </Link>
+                  <ShareButton
+                    type="product"
+                    id={p.id}
+                    title={p.title}
+                    text={`Check out "${p.title}" (${naira(p.price)}) on Yen Con`}
+                    label="Share"
+                    className="act-pill act-share"
+                    size={14}
+                  />
+                </li>
+              );
+            })}
           </ul>
         )}
       </section>

@@ -1,7 +1,21 @@
-// Talks to the Yen Con server. Set VITE_API_URL in a .env file when you deploy.
-// When VITE_API_URL is not set, an in-memory stub keeps the app runnable without the external backend.
-const BASE = import.meta.env.VITE_API_URL || "";
+// Talks to the Yen Con server. Set VITE_API_URL in a .env file to override (set VITE_API_URL= empty to use the local stub).
+const DEFAULT_API_URL = "https://yencon-server.onrender.com";
+const BASE = (import.meta.env.VITE_API_URL ?? DEFAULT_API_URL).replace(/\/+$/, "");
 const KEY = "yencon-token";
+const NO_AUTO_LOGOUT = new Set(["/auth/login", "/auth/signup", "/auth/change-password"]);
+
+export const API_BASE = BASE;
+
+// Share links sit outside /api on the server:
+//   Product: ${VITE_API_URL}/s/p/:id
+//   Shop:    ${VITE_API_URL}/s/v/:id
+export function getShareUrl(type, id) {
+  const safeId = encodeURIComponent(id);
+  const isShop = type === "shop" || type === "vendor";
+  if (BASE) return `${BASE}/s/${isShop ? "v" : "p"}/${safeId}`;
+  const origin = typeof window !== "undefined" ? window.location.origin : "";
+  return `${origin}/${isShop ? "vendor" : "product"}/${safeId}`;
+}
 
 export const getToken = () => {
   try { return localStorage.getItem(KEY); } catch { return null; }
@@ -45,27 +59,9 @@ const mock = (() => {
     const v = vendors.get(p.vendorId);
     return {
       ...p,
-      views: p.views || 0,
       vendor: v
         ? { id: v.id, shop: v.shop, town: v.town, verified: v.verified, whatsapp: v.whatsapp, logo: v.logo }
         : null,
-    };
-  };
-
-  const buildVendorStats = (vendorId) => {
-    const vendorProducts = [...products.values()].filter((p) => p.vendorId === vendorId);
-    const productIds = new Set(vendorProducts.map((p) => p.id));
-    let saves = 0;
-    for (const ids of savedByUser.values()) {
-      for (const id of ids) {
-        if (productIds.has(id)) saves += 1;
-      }
-    }
-    const viewsThisWeek = vendorProducts.reduce((sum, p) => sum + (p.views || 0), 0);
-    return {
-      viewsThisWeek,
-      saves,
-      whatsappChats: 0,
     };
   };
 
@@ -132,7 +128,7 @@ const mock = (() => {
       const user = requireUser();
       const vid = vendorByUser.get(user.id);
       const v = vid ? vendors.get(vid) || null : null;
-      return { vendor: v ? { ...v, stats: buildVendorStats(v.id) } : null };
+      return { vendor: v };
     }
     if (path === "/vendors/me" && method === "PUT") {
       const user = requireUser();
@@ -152,7 +148,7 @@ const mock = (() => {
       vendorByUser.set(user.id, id);
       const updatedUser = { ...user, role: "vendor" };
       users.set(user.id, updatedUser);
-      return { vendor: { ...vendor, stats: buildVendorStats(id) }, user: updatedUser };
+      return { vendor, user: updatedUser };
     }
     const vendorMatch = path.match(/^\/vendors\/([^/]+)$/);
     if (vendorMatch && method === "GET") {
@@ -187,7 +183,7 @@ const mock = (() => {
       const vendorId = sp.get("vendor") || "";
       const promoted = sp.get("promoted") === "1";
       const page = Math.max(1, Number(sp.get("page") || 1));
-      const limit = Math.max(1, Math.min(100, Number(sp.get("limit") || 12)));
+      const limit = Math.max(1, Math.min(40, Number(sp.get("limit") || 12)));
 
       let list = [...products.values()].reverse().map(serializeProduct);
       if (q) {
@@ -217,14 +213,14 @@ const mock = (() => {
         id,
         vendorId: vid,
         title: String(body?.title || "").trim(),
-        price: Number(body?.price || 0),
+        price: Math.round(Number(body?.price || 0)),
         category: String(body?.category || ""),
         description: String(body?.description || "").trim(),
         images: Array.isArray(body?.images) ? body.images : [],
         soldOut: Boolean(body?.soldOut),
         promoted: false,
         hidden: false,
-        views: 0,
+        createdAt: new Date().toISOString(),
       };
       products.set(id, product);
       return { product: serializeProduct(product) };
@@ -235,7 +231,6 @@ const mock = (() => {
       if (method === "GET") {
         const p = products.get(id);
         if (!p) throw makeErr("Product not found.", 404);
-        p.views = (p.views || 0) + 1;
         return { product: serializeProduct(p) };
       }
       if (method === "PUT") {
@@ -266,6 +261,10 @@ const mock = (() => {
     }
 
     // Saved
+    if (path === "/saved" && method === "GET") {
+      const user = requireUser();
+      return { ids: savedByUser.get(user.id) || [] };
+    }
     if (path === "/saved/merge" && method === "POST") {
       const user = requireUser();
       const cur = savedByUser.get(user.id) || [];
@@ -282,12 +281,12 @@ const mock = (() => {
       if (method === "PUT") {
         const next = [id, ...cur.filter((x) => x !== id)];
         savedByUser.set(user.id, next);
-        return { ids: next };
+        return { ok: true };
       }
       if (method === "DELETE") {
         const next = cur.filter((x) => x !== id);
         savedByUser.set(user.id, next);
-        return { ids: next };
+        return { ok: true };
       }
     }
 
@@ -332,7 +331,7 @@ const mock = (() => {
 
     // Support
     if (path === "/support" && method === "POST") {
-      return { ok: true };
+      return { ok: true, id: nextId("sup") };
     }
 
     throw makeErr("Not implemented in local stub.", 501);
@@ -357,6 +356,12 @@ export async function api(path, { method = "GET", body } = {}) {
   }
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
+    if (res.status === 401 && token && !NO_AUTO_LOGOUT.has(path)) {
+      setToken(null);
+      if (typeof window !== "undefined") {
+        window.dispatchEvent(new Event("yencon:unauthorized"));
+      }
+    }
     const err = new Error(data.error || "Something went wrong.");
     err.status = res.status;
     throw err;

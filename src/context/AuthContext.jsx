@@ -1,9 +1,16 @@
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { api, getToken, setToken } from "../api.js";
 
 const AuthContext = createContext(null);
+const AUTH_ROUTES = new Set(["/login", "/signup", "/forgot-password", "/reset-password"]);
 
 export function AuthProvider({ children }) {
+  const navigate = useNavigate();
+  const location = useLocation();
+  const locationRef = useRef(location);
+  locationRef.current = location;
+
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(() => !!getToken());
   const [shopLogo, setShopLogo] = useState(""); // sellers: their shop logo doubles as the profile picture
@@ -11,6 +18,23 @@ export function AuthProvider({ children }) {
   const timerRef = useRef(null);
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
+
+  // On 401 from an authenticated request, clear token & send the user to log in.
+  useEffect(() => {
+    const onUnauthorized = () => {
+      if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
+      setAuthTransition(null);
+      setToken(null);
+      setUser(null);
+      setShopLogo("");
+      const curPath = locationRef.current.pathname;
+      if (!AUTH_ROUTES.has(curPath)) {
+        navigate("/login", { replace: true, state: { from: curPath + locationRef.current.search } });
+      }
+    };
+    window.addEventListener("yencon:unauthorized", onUnauthorized);
+    return () => window.removeEventListener("yencon:unauthorized", onUnauthorized);
+  }, [navigate]);
 
   // Restore the session on page load.
   useEffect(() => {

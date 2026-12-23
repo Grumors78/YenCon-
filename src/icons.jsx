@@ -34,6 +34,8 @@ const PATHS = {
   help: (<><circle cx="12" cy="12" r="9" /><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .8c0 1.8-2.5 2.2-2.5 3.7" /><circle cx="12" cy="17" r=".6" fill="currentColor" stroke="none" /></>),
   arrowRight: (<><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></>),
   external: (<><path d="M14 4h6v6" /><path d="M20 4 10.5 13.5" /><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5" /></>),
+  share: (<><circle cx="18" cy="5.5" r="2.5" /><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="18.5" r="2.5" /><path d="m8.2 10.7 7.6-4" /><path d="m8.2 13.3 7.6 4" /></>),
+  link: (<><path d="M10 13a5 5 0 0 0 7.1 0l2.8-2.8a5 5 0 0 0-7.1-7.1L11.2 4.7" /><path d="M14 11a5 5 0 0 0-7.1 0l-2.8 2.8a5 5 0 0 0 7.1 7.1l1.6-1.6" /></>),
 };
 
 export function Icon({ name, size = 24, filled = false, className = "" }) {

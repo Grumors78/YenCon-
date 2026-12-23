@@ -3,6 +3,7 @@ import { Link, useOutletContext } from "react-router-dom";
 import { api } from "../api.js";
 import { Icon } from "../icons.jsx";
 import { naira, colorFor, thumb } from "../lib.js";
+import ShareButton from "../components/ShareButton.jsx";
 
 export default function DashProducts() {
   const { items, reload } = useOutletContext();
@@ -93,6 +94,15 @@ export default function DashProducts() {
                     <span className={`status ${statusClass}`}>{statusLabel}</span>
                   </div>
                   <div className="row-actions">
+                    <ShareButton
+                      type="product"
+                      id={p.id}
+                      title={p.title}
+                      text={`Check out "${p.title}" (${naira(p.price)}) on Yen Con`}
+                      label="Share"
+                      className="act-pill act-share"
+                      size={14}
+                    />
                     <Link className="act-pill" to={`/dashboard/products/${p.id}/edit`}>Edit</Link>
                     <button type="button" className="act-pill" onClick={() => toggleSold(p)}>
                       {p.soldOut ? "Back in stock" : "Mark sold out"}

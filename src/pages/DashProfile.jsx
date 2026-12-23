@@ -1,5 +1,6 @@
 import { useOutletContext } from "react-router-dom";
 import ShopForm from "../components/ShopForm.jsx";
+import { ShareLinkBox } from "../components/ShareButton.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 
 export default function DashProfile() {
@@ -11,6 +12,15 @@ export default function DashProfile() {
         <h1>Shop settings</h1>
         <p className="meta">Keep your logo, WhatsApp contact, and shop bio up to date.</p>
       </div>
+      {shop && (
+        <ShareLinkBox
+          type="shop"
+          id={shop.id}
+          title={shop.shop}
+          description="Send this link to customers so they can browse all your products."
+          previewTo={`/vendor/${shop.id}`}
+        />
+      )}
       <ShopForm
         shop={shop}
         showVerification

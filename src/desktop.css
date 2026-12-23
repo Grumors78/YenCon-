@@ -749,7 +749,8 @@
     font-size: 0.92rem;
   }
 
-  .action-bar .save-btn {
+  .action-bar .save-btn,
+  .action-bar .share-btn {
     width: 52px;
     height: 52px;
     border-radius: 12px;
@@ -778,13 +779,23 @@
     min-width: 0;
   }
 
-  .shop-head .btn.wa.shop-wa-btn {
+  .shop-head-actions {
     width: auto;
     flex: none;
-    padding: 0 26px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .shop-head .btn.wa.shop-wa-btn,
+  .shop-head .shop-share-btn {
+    width: auto;
+    flex: none;
+    padding: 0 22px;
     height: 48px;
     border-radius: 12px;
     display: inline-flex;
+    white-space: nowrap;
   }
 
   .shop-logo,
@@ -1196,7 +1207,22 @@
 
   .row-actions {
     justify-content: flex-end;
-    min-width: 240px;
+    min-width: 310px;
+  }
+
+  .share-box {
+    padding: 20px 22px;
+  }
+
+  .share-box-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .share-box-actions .share-copy-btn,
+  .share-box-actions .share-native-btn {
+    flex: none;
+    white-space: nowrap;
   }
 
   .act-pill {
