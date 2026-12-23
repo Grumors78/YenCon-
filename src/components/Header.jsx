@@ -18,7 +18,7 @@ export default function Header() {
       <header className="header home-header">
         <div className="wrap">
           <Link to="/" className="logo" aria-label="Yen Con home">
-            <img src="/logo.png" alt="Yen Con" />
+            <img src="/logo.png?v=3" alt="Yen Con" />
           </Link>
           <Link
             to="/account"

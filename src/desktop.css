@@ -179,6 +179,21 @@
     white-space: nowrap;
   }
 
+  .dt-brand-logo {
+    display: block;
+    height: 30px;
+    width: auto;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  .dt-brand-icon {
+    display: block;
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+  }
+
   .dt-wordmark {
     font-family: var(--font-head);
     font-size: 1.55rem;

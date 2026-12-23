@@ -27,12 +27,9 @@ export default function DesktopSidebar({ collapsed, vendorShopId }) {
       <div className="dt-brand-row">
         <Link to="/" className="dt-brand-link" aria-label="Yen Con home" title={collapsed ? "Yen Con" : undefined}>
           {collapsed ? (
-            <span className="dt-monogram" aria-hidden="true">Y</span>
+            <img src="/logo-icon.png?v=3" alt="" className="dt-brand-icon" aria-hidden="true" />
           ) : (
-            <span className="dt-wordmark">
-              <span className="dt-wm-yen">Yen</span>
-              <span className="dt-wm-con">Con</span>
-            </span>
+            <img src="/logo.png?v=3" alt="Yen Con" className="dt-brand-logo" />
           )}
         </Link>
       </div>
