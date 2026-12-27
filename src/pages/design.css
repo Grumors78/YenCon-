@@ -119,7 +119,7 @@ h1 { font-size: 1.75rem; }
 .auth-card { border-radius: 20px; padding: 22px 20px; }
 .auth-sub { margin-top: -6px; color: var(--muted); font-size: 0.82rem; line-height: 1.55; }
 .auth-card label, .form label { font-weight: 600; font-size: 0.82rem; }
-.auth-card input:not([type="radio"]), .auth-card select, .form input:not([type="file"]), .form select { min-height: 50px; padding: 0 14px; border-radius: 12px; font-size: 0.95rem; }
+.auth-card input:not([type="radio"]):not([type="checkbox"]), .auth-card select, .form input:not([type="file"]):not([type="checkbox"]), .form select { min-height: 50px; padding: 0 14px; border-radius: 12px; font-size: 0.95rem; }
 .auth-card textarea, .form textarea { padding: 14px; border-radius: 12px; font-size: 0.95rem; min-height: 110px; }
 .auth-forgot { justify-self: end; color: var(--brand); font-weight: 600; font-size: 0.82rem; }
 .auth-alt { text-align: center; color: var(--muted); font-size: 0.82rem; margin-bottom: -6px; }

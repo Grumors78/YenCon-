@@ -31,6 +31,9 @@ export default function Vendor() {
 
   const items = prods.data?.items || [];
   const text = encodeURIComponent(`Hi ${v.shop}, I found your shop on Yen Con.`);
+  const shopLocation = [v.area?.trim(), v.town?.trim()].filter(Boolean).join(", ");
+  const callNumber = v.callNumber?.trim() || "";
+  const callHref = callNumber.replace(/[^0-9+]/g, "");
 
   return (
     <main className="wrap detail">
@@ -52,7 +55,7 @@ export default function Vendor() {
                 </span>
               )}
               <p className="meta loc num">
-                <Icon name="pin" size={14} /> {v.town}
+                <Icon name="pin" size={14} /> {shopLocation}
                 {!prods.loading && ` · ${items.length} ${items.length === 1 ? "product" : "products"}`}
               </p>
             </div>
@@ -63,6 +66,11 @@ export default function Vendor() {
           <a className="btn wa shop-wa-btn" href={`https://wa.me/${v.whatsapp}?text=${text}`} target="_blank" rel="noopener noreferrer">
             <Icon name="chat" size={18} /> Chat with seller
           </a>
+          {callNumber && callHref && (
+            <a className="btn ghost shop-share-btn shop-call-action" href={`tel:${callHref}`}>
+              <Icon name="phone" size={18} /> Call
+            </a>
+          )}
           <ShareButton
             type="shop"
             id={v.id}

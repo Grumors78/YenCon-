@@ -9,7 +9,26 @@ export const categories = [
   "Services",
   "Other",
 ];
-export const towns = ["Yenagoa", "Ogbia", "Sagbama", "Brass"];
+// The 8 local government areas of Bayelsa.
+export const TOWNS = ["Brass", "Ekeremor", "Kolokuma/Opokuma", "Nembe", "Ogbia", "Sagbama", "Southern Ijaw", "Yenagoa"];
+export const towns = TOWNS;
+export const CONDITIONS = ["new", "used", "na"]; // "na" is for food and services
+export const PRICE_TYPES = ["fixed", "negotiable"];
+export const DELIVERY = ["pickup", "delivery", "both"];
+export const SUBCATEGORIES = {
+  Fashion: ["Men's wear", "Women's wear", "Children's wear", "Shoes", "Bags", "Jewellery & watches", "Other fashion"],
+  Food: ["Cooked food", "Raw foodstuff", "Fish & meat", "Snacks & pastries", "Drinks", "Other food"],
+  Electronics: ["TVs & audio", "Laptops & computers", "Accessories", "Generators & solar", "Other electronics"],
+  Beauty: ["Hair", "Skincare", "Make-up", "Fragrances", "Other beauty"],
+  "Home & living": ["Furniture", "Kitchen", "Appliances", "Bedding & decor", "Other home"],
+  Phones: ["Mobile phones", "Tablets", "Smart watches", "Phone accessories"],
+  Services: ["Repairs", "Tailoring", "Catering & events", "Cleaning", "Tech & printing", "Other services"],
+  Other: [],
+};
+
+export const CONDITION_LABELS = { new: "New", used: "Used", na: "Not applicable" };
+export const PRICE_TYPE_LABELS = { fixed: "Fixed", negotiable: "Negotiable" };
+export const DELIVERY_LABELS = { pickup: "Pickup", delivery: "Delivery", both: "Pickup & delivery" };
 
 export const naira = (n) => "₦" + Number(n).toLocaleString("en-NG");
 

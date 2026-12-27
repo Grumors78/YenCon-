@@ -789,10 +789,10 @@ body.has-dashnav { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px))
   font-size: 0.82rem;
   color: var(--ink);
 }
-.form input:not([type="file"]):not([type="radio"]),
+.form input:not([type="file"]):not([type="radio"]):not([type="checkbox"]),
 .form select,
 .form textarea,
-.auth-card input:not([type="radio"]),
+.auth-card input:not([type="radio"]):not([type="checkbox"]),
 .auth-card select,
 .auth-card textarea {
   width: 100%;
@@ -1357,6 +1357,91 @@ body.has-dashnav { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px))
 }
 .top-item-row .act-share {
   flex: none;
+}
+
+/* ---- Shop & product detail additions ---- */
+.form label.check-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--ink);
+}
+.form label.check-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  flex: none;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.pill.pill-muted {
+  background: var(--paper);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.price-note {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--tint);
+  color: var(--brand);
+  font: 600 0.74rem var(--font-body);
+}
+
+.detail-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fafbff;
+}
+.spec-item {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.spec-item dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.spec-item dd {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.shop-card-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+}
+.shop-call-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {

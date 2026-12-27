@@ -2,7 +2,16 @@ import { useRef, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
 import { api, uploadImage } from "../api.js";
 import { Icon } from "../icons.jsx";
-import { categories } from "../lib.js";
+import {
+  categories,
+  CONDITIONS,
+  CONDITION_LABELS,
+  PRICE_TYPES,
+  PRICE_TYPE_LABELS,
+  DELIVERY,
+  DELIVERY_LABELS,
+  SUBCATEGORIES,
+} from "../lib.js";
 
 const MAX_PHOTOS = 5;
 const MAX_MB = 5;
@@ -18,6 +27,9 @@ export default function DashAddProduct() {
 
   const [photos, setPhotos] = useState(() => (editing ? editing.images.map((url) => ({ url, file: null })) : []));
   const [available, setAvailable] = useState(() => (editing ? !editing.soldOut : true));
+  const [category, setCategory] = useState(() => editing?.category || "");
+  const [subcategory, setSubcategory] = useState(() => editing?.subcategory || "");
+  const [descLen, setDescLen] = useState(() => (editing?.description || "").length);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -41,6 +53,13 @@ export default function DashAddProduct() {
     );
   }
 
+  const subOptions = category && category !== "Other" ? SUBCATEGORIES[category] || [] : [];
+
+  function onCategoryChange(e) {
+    setCategory(e.target.value);
+    setSubcategory("");
+  }
+
   function onPick(e) {
     const picked = Array.from(e.target.files);
     e.target.value = "";
@@ -60,16 +79,34 @@ export default function DashAddProduct() {
   async function onSubmit(e) {
     e.preventDefault();
     const f = new FormData(e.target);
+    const description = String(f.get("description") || "").trim();
+    if (photos.length < 1) {
+      setError("Add at least 1 photo.");
+      return;
+    }
+    if (description.length < 20) {
+      setError("Description must be at least 20 characters.");
+      return;
+    }
+    if (description.length > 1000) {
+      setError("Description must be 1000 characters or fewer.");
+      return;
+    }
     setError("");
     setBusy(true);
     try {
       const urls = [];
       for (const p of photos) urls.push(p.file ? await uploadImage(p.file) : p.url);
       const body = {
-        title: f.get("title"),
+        title: String(f.get("title") || "").trim(),
         price: Number(f.get("price")),
-        category: f.get("category"),
-        description: f.get("description"),
+        category,
+        subcategory: subOptions.length > 0 ? subcategory : "",
+        brand: String(f.get("brand") || "").trim(),
+        condition: String(f.get("condition") || ""),
+        priceType: String(f.get("priceType") || "fixed"),
+        delivery: String(f.get("delivery") || "pickup"),
+        description,
         images: urls,
         soldOut: !available,
       };
@@ -133,7 +170,7 @@ export default function DashAddProduct() {
                 </button>
               ))}
             </div>
-            <span className="field-hint">Up to {MAX_PHOTOS} photos. The first one is the cover.</span>
+            <span className="field-hint">Add 1 to {MAX_PHOTOS} photos. The first one is the cover.</span>
           </div>
 
           <div className="toggle-row">
@@ -163,7 +200,7 @@ export default function DashAddProduct() {
               minLength={2}
               maxLength={80}
               placeholder="e.g. Ankara shirt (men)"
-              defaultValue={editing?.title}
+              defaultValue={editing?.title || ""}
             />
           </label>
 
@@ -178,28 +215,84 @@ export default function DashAddProduct() {
                 required
                 inputMode="numeric"
                 placeholder="0.00"
-                defaultValue={editing?.price}
+                defaultValue={editing?.price ?? ""}
               />
             </label>
 
             <label>
-              Category
-              <select name="category" required defaultValue={editing?.category || ""}>
-                <option value="" disabled>Choose one</option>
-                {categories.map((c) => <option key={c}>{c}</option>)}
+              Price type
+              <select name="priceType" defaultValue={editing?.priceType || "fixed"}>
+                {PRICE_TYPES.map((pt) => (
+                  <option key={pt} value={pt}>{PRICE_TYPE_LABELS[pt]}</option>
+                ))}
               </select>
             </label>
           </div>
+
+          <div className="form-pair">
+            <label>
+              Category
+              <select name="category" required value={category} onChange={onCategoryChange}>
+                <option value="" disabled>Choose one</option>
+                {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+              </select>
+            </label>
+
+            {subOptions.length > 0 && (
+              <label>
+                Subcategory (optional)
+                <select name="subcategory" value={subcategory} onChange={(e) => setSubcategory(e.target.value)}>
+                  <option value="">None</option>
+                  {subOptions.map((s) => <option key={s} value={s}>{s}</option>)}
+                </select>
+              </label>
+            )}
+          </div>
+
+          <div className="form-pair">
+            <label>
+              Brand (optional)
+              <input
+                name="brand"
+                maxLength={40}
+                placeholder="e.g. Samsung, Nike"
+                defaultValue={editing?.brand || ""}
+              />
+            </label>
+
+            <label>
+              Condition
+              <select name="condition" required defaultValue={editing?.condition || ""}>
+                <option value="" disabled>Choose one</option>
+                {CONDITIONS.map((c) => (
+                  <option key={c} value={c}>{CONDITION_LABELS[c]}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Delivery
+            <select name="delivery" defaultValue={editing?.delivery || "pickup"}>
+              {DELIVERY.map((d) => (
+                <option key={d} value={d}>{DELIVERY_LABELS[d]}</option>
+              ))}
+            </select>
+          </label>
 
           <label>
             Description
             <textarea
               name="description"
               rows={5}
-              maxLength={500}
+              required
+              minLength={20}
+              maxLength={1000}
               placeholder="Size, material, colours, delivery..."
-              defaultValue={editing?.description}
+              defaultValue={editing?.description || ""}
+              onChange={(e) => setDescLen(e.target.value.trim().length)}
             />
+            <span className="field-hint">{descLen}/1000 characters (minimum 20)</span>
           </label>
 
           {error && <p className="form-error" role="alert">{error}</p>}

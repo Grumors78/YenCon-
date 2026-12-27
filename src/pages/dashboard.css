@@ -26,7 +26,7 @@
 .chip.danger { color: #b91c1c; border-color: #fca5a5; }
 .form { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; display: grid; gap: 14px; max-width: 560px; }
 .form label, .label-text { display: grid; gap: 6px; font-weight: 700; font-size: 0.9rem; }
-.form input:not([type="file"]), .form select, .form textarea { padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); width: 100%; }
+.form input:not([type="file"]):not([type="checkbox"]), .form select, .form textarea { padding: 12px; border: 1px solid var(--line); border-radius: 10px; font: 1rem var(--font-body); width: 100%; }
 .form input[type="file"] { margin-top: 6px; font: 0.9rem var(--font-body); }
 .form-error { color: #b91c1c; font-size: 0.85rem; margin-top: 6px; }
 .previews { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }

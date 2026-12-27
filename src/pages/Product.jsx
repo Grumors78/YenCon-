@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import ProductCard from "../components/ProductCard.jsx";
 import { ProductDetailSkeleton } from "../components/Skeletons.jsx";
-import { naira, colorFor, thumb } from "../lib.js";
+import { naira, colorFor, thumb, CONDITION_LABELS, DELIVERY_LABELS } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 import { Icon } from "../icons.jsx";
 import SaveButton from "../components/SaveButton.jsx";
@@ -30,6 +30,17 @@ export default function Product() {
   const v = product.vendor;
   const text = encodeURIComponent(`Hi ${v.shop}, I saw "${product.title}" on Yen Con. Is it available?`);
   const more = (related.data?.items || []).filter((p) => p.id !== product.id).slice(0, 4);
+  const conditionLabel = CONDITION_LABELS[product.condition] || "";
+  const deliveryLabel = DELIVERY_LABELS[product.delivery] || "";
+  const specs = [
+    ["Condition", conditionLabel],
+    ["Brand", product.brand?.trim()],
+    ["Subcategory", product.subcategory?.trim()],
+    ["Delivery", deliveryLabel],
+  ].filter(([, val]) => Boolean(val));
+  const shopLocation = [v.area?.trim(), v.town?.trim()].filter(Boolean).join(", ");
+  const callNumber = v.callNumber?.trim() || "";
+  const callHref = callNumber.replace(/[^0-9+]/g, "");
 
   return (
     <main className="wrap detail product-page">
@@ -52,24 +63,45 @@ export default function Product() {
         <div className="detail-info">
           <div className="tags">
             <span className="pill">{product.category}</span>
+            {product.subcategory?.trim() && <span className="pill pill-muted">{product.subcategory}</span>}
             {product.soldOut ? <span className="pill bad">Sold out</span> : <span className="pill ok">In stock</span>}
           </div>
           <h1>{product.title}</h1>
-          <p className="price big num">{naira(product.price)}</p>
+          <div className="price-row">
+            <p className="price big num">{naira(product.price)}</p>
+            {product.priceType === "negotiable" && <span className="price-note">Negotiable</span>}
+          </div>
+          {specs.length > 0 && (
+            <dl className="detail-specs">
+              {specs.map(([label, val]) => (
+                <div key={label} className="spec-item">
+                  <dt>{label}</dt>
+                  <dd>{val}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
           {product.description && (
             <section className="about">
               <h2>About this item</h2>
               <p>{product.description}</p>
             </section>
           )}
-          <Link to={`/vendor/${v.id}`} className="shop-card">
-            {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
-            <span className="shop-card-text">
-              <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Verified</span>}</span>
-              <span className="meta loc"><Icon name="pin" size={13} /> {v.town}</span>
-            </span>
-            <span className="chev"><Icon name="right" size={20} /></span>
-          </Link>
+          <div className="shop-card">
+            <Link to={`/vendor/${v.id}`} className="shop-card-main">
+              {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
+              <span className="shop-card-text">
+                <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Verified</span>}</span>
+                {shopLocation && <span className="meta loc"><Icon name="pin" size={13} /> {shopLocation}</span>}
+              </span>
+              <span className="chev"><Icon name="right" size={20} /></span>
+            </Link>
+            {callNumber && callHref && (
+              <a className="act-pill shop-call-btn" href={`tel:${callHref}`}>
+                <Icon name="phone" size={15} /> Call
+              </a>
+            )}
+          </div>
           <p className="meta">Agree on price, delivery and payment directly with the vendor.</p>
           <div className="action-bar">
             <SaveButton id={product.id} className="save-btn" size={22} />

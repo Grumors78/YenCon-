@@ -1300,7 +1300,7 @@
     font-size: 2.1rem;
   }
 
-  .form input:not([type="file"]):not([type="radio"]),
+  .form input:not([type="file"]):not([type="radio"]):not([type="checkbox"]),
   .form select,
   .form textarea {
     border-radius: 12px;

@@ -1,6 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, uploadImage } from "../api.js";
-import { colorFor, towns, thumb } from "../lib.js";
+import { colorFor, TOWNS, thumb } from "../lib.js";
 
 const TYPES = ["image/jpeg", "image/png", "image/webp"];
 
@@ -16,9 +16,14 @@ export default function ShopForm({
 }) {
   const fileRef = useRef(null);
   const [logo, setLogo] = useState({ url: shop?.logo || "", file: null });
+  const [showCall, setShowCall] = useState(() => Boolean(shop?.showCall));
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
   const [busy, setBusy] = useState(false);
+
+  useEffect(() => {
+    setShowCall(Boolean(shop?.showCall));
+  }, [shop?.showCall]);
 
   function onLogo(e) {
     const file = e.target.files[0];
@@ -32,6 +37,11 @@ export default function ShopForm({
   async function onSubmit(e) {
     e.preventDefault();
     const f = new FormData(e.target);
+    const area = String(f.get("area") || "").trim();
+    const address = String(f.get("address") || "").trim();
+    const callNumber = String(f.get("callNumber") || "").trim();
+    if (!area) return setError("Enter your area or landmark.");
+    if (!address) return setError("Enter your full address.");
     setError("");
     setDone(false);
     setBusy(true);
@@ -40,10 +50,14 @@ export default function ShopForm({
       const res = await api("/vendors/me", {
         method: "PUT",
         body: {
-          shop: f.get("shop"),
-          description: f.get("description"),
+          shop: String(f.get("shop") || "").trim(),
+          description: String(f.get("description") || "").trim(),
           town: f.get("town"),
-          whatsapp: f.get("whatsapp"),
+          area,
+          address,
+          whatsapp: String(f.get("whatsapp") || "").trim(),
+          callNumber,
+          showCall: Boolean(showCall),
           logo: logoUrl,
         },
       });
@@ -98,18 +112,42 @@ export default function ShopForm({
       <div className="form-col-main">
         <label>
           Shop name
-          <input name="shop" required minLength={2} maxLength={60} placeholder="Your shop name" defaultValue={shop?.shop} />
+          <input name="shop" required minLength={2} maxLength={60} placeholder="Your shop name" defaultValue={shop?.shop || ""} />
         </label>
 
         <div className="form-pair">
           <label>
-            Town
+            LGA
             <select name="town" required defaultValue={shop?.town || ""}>
-              <option value="" disabled>Choose your town</option>
-              {towns.map((t) => <option key={t}>{t}</option>)}
+              <option value="" disabled>Choose your LGA</option>
+              {TOWNS.map((t) => <option key={t} value={t}>{t}</option>)}
             </select>
           </label>
 
+          <label>
+            Area or landmark
+            <input
+              name="area"
+              required
+              maxLength={100}
+              placeholder="e.g. Kpansia, near Isaac Boro Park"
+              defaultValue={shop?.area || ""}
+            />
+          </label>
+        </div>
+
+        <label>
+          Full address (only Yen Con admins see this)
+          <input
+            name="address"
+            required
+            maxLength={200}
+            placeholder="Street name, house or shop number"
+            defaultValue={shop?.address || ""}
+          />
+        </label>
+
+        <div className="form-pair">
           <label>
             WhatsApp number
             <input
@@ -118,15 +156,36 @@ export default function ShopForm({
               inputMode="numeric"
               pattern="[0-9+ ]{10,16}"
               placeholder="2348012345678"
-              defaultValue={shop?.whatsapp}
+              defaultValue={shop?.whatsapp || ""}
+            />
+          </label>
+
+          <label>
+            Call number (optional)
+            <input
+              name="callNumber"
+              type="tel"
+              inputMode="tel"
+              placeholder="e.g. 08012345678"
+              defaultValue={shop?.callNumber || ""}
             />
           </label>
         </div>
         <span className="field-hint">Customers chat with you on WhatsApp. Use the country code, with no plus sign.</span>
 
+        <label className="check-row">
+          <input
+            type="checkbox"
+            name="showCall"
+            checked={showCall}
+            onChange={(e) => setShowCall(e.target.checked)}
+          />
+          <span>Show my call number to buyers</span>
+        </label>
+
         <label>
           About your shop
-          <textarea name="description" rows={4} maxLength={300} placeholder="Tell buyers what you sell..." defaultValue={shop?.description} />
+          <textarea name="description" rows={4} maxLength={300} placeholder="Tell buyers what you sell..." defaultValue={shop?.description || ""} />
         </label>
 
         {error && <p className="form-error" role="alert">{error}</p>}
