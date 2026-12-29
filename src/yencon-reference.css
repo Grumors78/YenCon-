@@ -1444,6 +1444,28 @@ body.has-dashnav { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px))
   white-space: nowrap;
 }
 
+/* ---- Home shop search results ---- */
+.shop-results {
+  margin-bottom: 20px;
+}
+.shop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .shop-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+@media (min-width: 960px) {
+  .shop-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .back-btn, .btn, .pcard, .cat-tile, .save-btn, .share-btn, .switch, .switch-thumb, .tab-pill, .town-pill.hero-town, .town-dd-chev, .town-opt { transition: none; }
   .town-menu, .cart-loader-overlay, .cart-body, .cart-slat, .cart-wheel, .cart-dash, .cart-spark { animation: none; }

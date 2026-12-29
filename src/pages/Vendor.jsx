@@ -51,7 +51,7 @@ export default function Vendor() {
               <h1>{v.shop}</h1>
               {v.verified && (
                 <span className="vtag">
-                  <Icon name="check" size={14} /> Verified seller
+                  <Icon name="check" size={14} /> Tier 1 Verified seller
                 </span>
               )}
               <p className="meta loc num">

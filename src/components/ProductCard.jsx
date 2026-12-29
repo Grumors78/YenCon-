@@ -18,7 +18,7 @@ export default function ProductCard({ product, badge }) {
           {badge && <span className="tag ad">{badge}</span>}
           {product.soldOut && <span className="tag">Sold out</span>}
           {v && <span className="meta shop-line">{v.shop} · {v.town}</span>}
-          {v?.verified && <span className="vtag"><Icon name="check" size={12} /> Verified</span>}
+          {v?.verified && <span className="vtag"><Icon name="check" size={12} /> Tier 1</span>}
         </div>
       </Link>
       <SaveButton id={product.id} />

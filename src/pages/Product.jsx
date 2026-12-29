@@ -91,7 +91,7 @@ export default function Product() {
             <Link to={`/vendor/${v.id}`} className="shop-card-main">
               {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
               <span className="shop-card-text">
-                <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Verified</span>}</span>
+                <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Tier 1</span>}</span>
                 {shopLocation && <span className="meta loc"><Icon name="pin" size={13} /> {shopLocation}</span>}
               </span>
               <span className="chev"><Icon name="right" size={20} /></span>

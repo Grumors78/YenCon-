@@ -4,6 +4,31 @@ import { api, getToken, setToken } from "../api.js";
 
 const AuthContext = createContext(null);
 const AUTH_ROUTES = new Set(["/login", "/signup", "/forgot-password", "/reset-password"]);
+const IDLE_KEY = "yencon-seen";
+const IDLE_LIMIT = 30 * 60 * 1000;
+const IDLE_CHECK_MS = 30 * 1000;
+
+function readSeen() {
+  try {
+    const n = Number(localStorage.getItem(IDLE_KEY));
+    return Number.isFinite(n) && n > 0 ? n : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function writeSeen(ts = Date.now()) {
+  try { localStorage.setItem(IDLE_KEY, String(ts)); } catch { /* storage unavailable */ }
+}
+
+function clearSeen() {
+  try { localStorage.removeItem(IDLE_KEY); } catch { /* storage unavailable */ }
+}
+
+function isIdleExpired() {
+  const last = readSeen();
+  return last > 0 && Date.now() - last >= IDLE_LIMIT;
+}
 
 export function AuthProvider({ children }) {
   const navigate = useNavigate();
@@ -12,19 +37,21 @@ export function AuthProvider({ children }) {
   locationRef.current = location;
 
   const [user, setUser] = useState(null);
-  const [loading, setLoading] = useState(() => !!getToken());
+  const [loading, setLoading] = useState(() => !!getToken() && !isIdleExpired());
   const [shopLogo, setShopLogo] = useState(""); // sellers: their shop logo doubles as the profile picture
   const [authTransition, setAuthTransition] = useState(null); // { label, sublabel } shown right after login/signup
   const timerRef = useRef(null);
+  const lastWriteRef = useRef(0);
 
   useEffect(() => () => { if (timerRef.current) clearTimeout(timerRef.current); }, []);
 
-  // On 401 from an authenticated request, clear token & send the user to log in.
+  // On 401 from an authenticated request (or idle timeout), clear token & send the user to log in.
   useEffect(() => {
     const onUnauthorized = () => {
       if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
       setAuthTransition(null);
       setToken(null);
+      clearSeen();
       setUser(null);
       setShopLogo("");
       const curPath = locationRef.current.pathname;
@@ -36,14 +63,69 @@ export function AuthProvider({ children }) {
     return () => window.removeEventListener("yencon:unauthorized", onUnauthorized);
   }, [navigate]);
 
-  // Restore the session on page load.
+  // Restore the session on page load, clearing expired tokens before calling /auth/me.
   useEffect(() => {
     if (!getToken()) return;
+    if (isIdleExpired()) {
+      setToken(null);
+      clearSeen();
+      setLoading(false);
+      return;
+    }
+    const now = Date.now();
+    writeSeen(now);
+    lastWriteRef.current = now;
     api("/auth/me")
       .then((d) => setUser(d.user))
-      .catch((e) => { if (e.status === 401 || e.status === 403) setToken(null); })
+      .catch((e) => {
+        if (e.status === 401 || e.status === 403) {
+          setToken(null);
+          clearSeen();
+        }
+      })
       .finally(() => setLoading(false));
   }, []);
+
+  // Monitor inactivity while signed in.
+  useEffect(() => {
+    if (!user) return;
+    const checkExpiry = () => {
+      if (!getToken()) return false;
+      if (isIdleExpired()) {
+        window.dispatchEvent(new Event("yencon:unauthorized"));
+        return true;
+      }
+      return false;
+    };
+    const onActivity = () => {
+      if (checkExpiry()) return;
+      const now = Date.now();
+      if (now - lastWriteRef.current >= 1000) {
+        writeSeen(now);
+        lastWriteRef.current = now;
+      }
+    };
+    const onVisibility = () => {
+      if (checkExpiry()) return;
+      const now = Date.now();
+      writeSeen(now);
+      lastWriteRef.current = now;
+    };
+
+    const interval = setInterval(checkExpiry, IDLE_CHECK_MS);
+    window.addEventListener("pointerdown", onActivity, { passive: true });
+    window.addEventListener("keydown", onActivity);
+    window.addEventListener("scroll", onActivity, { passive: true, capture: true });
+    document.addEventListener("visibilitychange", onVisibility);
+
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("pointerdown", onActivity);
+      window.removeEventListener("keydown", onActivity);
+      window.removeEventListener("scroll", onActivity, { capture: true });
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [user]);
 
   useEffect(() => {
     if (user?.role !== "vendor") { setShopLogo(""); return; }
@@ -52,7 +134,14 @@ export function AuthProvider({ children }) {
     return () => { live = false; };
   }, [user?.id, user?.role]);
 
-  const finish = (d) => { setToken(d.token); setUser(d.user); return d.user; };
+  const finish = (d) => {
+    setToken(d.token);
+    const now = Date.now();
+    writeSeen(now);
+    lastWriteRef.current = now;
+    setUser(d.user);
+    return d.user;
+  };
   const showEntering = (nextUser) => {
     if (timerRef.current) clearTimeout(timerRef.current);
     setAuthTransition({
@@ -88,6 +177,7 @@ export function AuthProvider({ children }) {
       if (timerRef.current) { clearTimeout(timerRef.current); timerRef.current = null; }
       setAuthTransition(null);
       setToken(null);
+      clearSeen();
       setUser(null);
     },
   };

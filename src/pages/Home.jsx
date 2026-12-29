@@ -5,7 +5,8 @@ import TownDropdown from "../components/TownDropdown.jsx";
 import HeroBagArt from "../components/HeroBagArt.jsx";
 import { Icon } from "../icons.jsx";
 import { ProductGridSkeleton } from "../components/Skeletons.jsx";
-import { categories, towns } from "../lib.js";
+import { api } from "../api.js";
+import { categories, colorFor, thumb, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 
 export default function Home() {
@@ -14,12 +15,31 @@ export default function Home() {
   const [town, setTown] = useState("");
   const [category, setCategory] = useState("");
   const [page, setPage] = useState(1);
+  const [shops, setShops] = useState([]);
 
   // Wait until the visitor stops typing before searching.
   useEffect(() => {
     const t = setTimeout(() => { setQ(query.trim()); setPage(1); }, 350);
     return () => clearTimeout(t);
   }, [query]);
+
+  // Search verified shops when there is search text; failures never break product results.
+  useEffect(() => {
+    if (!q) {
+      setShops([]);
+      return;
+    }
+    let live = true;
+    const url = `/vendors?q=${encodeURIComponent(q)}${town ? `&town=${encodeURIComponent(town)}` : ""}`;
+    api(url)
+      .then((d) => {
+        if (live) setShops(Array.isArray(d?.vendors) ? d.vendors : []);
+      })
+      .catch(() => {
+        if (live) setShops([]);
+      });
+    return () => { live = false; };
+  }, [q, town]);
 
   const params = new URLSearchParams({ page });
   if (q) params.set("q", q);
@@ -41,7 +61,13 @@ export default function Home() {
             <div className="search">
               <label className="search-field">
                 <Icon name="search" size={20} />
-                <input type="search" placeholder="Search products" aria-label="Search products" value={query} onChange={(e) => setQuery(e.target.value)} />
+                <input
+                  type="search"
+                  placeholder="Search products or shops"
+                  aria-label="Search products or shops"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
               </label>
               <TownDropdown towns={towns} value={town} onChange={pick(setTown)} />
             </div>
@@ -59,6 +85,40 @@ export default function Home() {
             );
           })}
         </div>
+
+        {q && shops.length > 0 && (
+          <section className="shop-results" aria-label="Matching shops">
+            <div className="section-head">
+              <h2 className="section-title">Shops</h2>
+            </div>
+            <div className="shop-grid">
+              {shops.map((v) => {
+                const loc = [v.area?.trim(), v.town?.trim()].filter(Boolean).join(", ");
+                return (
+                  <Link key={v.id} to={`/vendor/${v.id}`} className="shop-card">
+                    {v.logo ? (
+                      <img className="logo-preview" src={thumb(v.logo, 120)} alt="" />
+                    ) : (
+                      <div className="shop-logo" style={{ background: colorFor(v.shop) }} aria-hidden="true">
+                        {v.shop[0]}
+                      </div>
+                    )}
+                    <span className="shop-card-text">
+                      <span className="shop-card-name">
+                        {v.shop}
+                        {v.verified && (
+                          <span className="vtag"><Icon name="check" size={13} /> Tier 1</span>
+                        )}
+                      </span>
+                      {loc && <span className="meta loc"><Icon name="pin" size={13} /> {loc}</span>}
+                    </span>
+                    <span className="chev"><Icon name="right" size={20} /></span>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+        )}
 
         {error ? (
           <div className="empty"><h3>Could not load products</h3><p>{error}</p><button className="btn" onClick={reload}>Try again</button></div>
