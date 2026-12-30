@@ -8,6 +8,7 @@ function getBreadcrumbs(pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
 
   if (path === "/") return [{ label: "Marketplace", to: "/" }, { label: "Home" }];
+  if (path === "/search") return [{ label: "Marketplace", to: "/" }, { label: "Search" }];
   if (path === "/categories") return [{ label: "Marketplace", to: "/" }, { label: "Categories" }];
   if (path.startsWith("/category/")) {
     const name = decodeURIComponent(path.slice("/category/".length));

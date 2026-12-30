@@ -14,6 +14,7 @@ import Notifications from "./pages/Notifications.jsx";
 import Support from "./pages/Support.jsx";
 import Categories from "./pages/Categories.jsx";
 import Category from "./pages/Category.jsx";
+import Search from "./pages/Search.jsx";
 import Ads from "./pages/Ads.jsx";
 import Sell from "./pages/Sell.jsx";
 import Account from "./pages/Account.jsx";
@@ -87,6 +88,7 @@ function AppShell() {
         <div className="app-main">
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/search" element={<Search />} />
             <Route path="/product/:id" element={<Product />} />
             <Route path="/vendor/:id" element={<Vendor />} />
             <Route path="/saved" element={<Saved />} />

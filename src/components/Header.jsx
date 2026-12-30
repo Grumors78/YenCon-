@@ -3,7 +3,7 @@ import BackButton from "./BackButton.jsx";
 import Avatar from "./Avatar.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useNotifications } from "../context/NotificationsContext.jsx";
-import { isHomePage } from "../nav.js";
+import { isHomePage, normalizePath } from "../nav.js";
 
 // Home displays the Yen Con logo and account avatar trigger.
 // Categories, Ads, Sell, and all inner screens display the circular back button from the mockups.
@@ -11,6 +11,7 @@ export default function Header() {
   const { pathname } = useLocation();
   const { user, shopLogo } = useAuth();
   const { unread } = useNotifications();
+  if (normalizePath(pathname) === "/search") return null;
   const home = isHomePage(pathname);
 
   if (home) {
