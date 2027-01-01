@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yencon-server.onrender.com/sitemap.xml

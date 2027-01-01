@@ -5,12 +5,24 @@ import { colorFor, thumb } from "../lib.js";
 import { Icon } from "../icons.jsx";
 import { useFetch } from "../useFetch.js";
 import ShareButton from "../components/ShareButton.jsx";
+import { usePageSeo } from "../seo.js";
 
 export default function Vendor() {
   const { id } = useParams();
   const shop = useFetch(`/vendors/${id}`);
   const prods = useFetch(`/products?vendor=${id}&limit=40`);
   const v = shop.data?.vendor;
+
+  const vendorReady = !shop.loading && !shop.error && Boolean(v);
+  const seoTown = vendorReady ? v.town?.trim() || "" : "";
+  usePageSeo(
+    vendorReady
+      ? {
+          title: `${v.shop}${seoTown ? ` in ${seoTown}` : ""} | Yen Con`,
+          description: `Shop products and services from ${v.shop}${seoTown ? ` in ${seoTown}` : ""}, Bayelsa State on Yen Con.`,
+        }
+      : { noindex: !shop.loading && (Boolean(shop.error) || !v) }
+  );
 
   if (shop.loading) {
     return (

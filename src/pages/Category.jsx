@@ -6,6 +6,7 @@ import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { Icon } from "../icons.jsx";
 import { categories, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
+import { usePageSeo } from "../seo.js";
 
 export default function Category() {
   const { name } = useParams();
@@ -16,6 +17,15 @@ export default function Category() {
     setPage(1);
     setTown("");
   }, [name]);
+
+  usePageSeo(
+    valid
+      ? {
+          title: `${name} in Bayelsa State | Yen Con`,
+          description: `Browse ${name.toLowerCase()} from local vendors in Bayelsa State on Yen Con.`,
+        }
+      : { noindex: true }
+  );
 
   const params = new URLSearchParams({ page, category: name });
   if (town) params.set("town", town);

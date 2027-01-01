@@ -30,6 +30,7 @@ import { AuthProvider, useAuth } from "./context/AuthContext.jsx";
 import { NotificationsProvider } from "./context/NotificationsContext.jsx";
 import RequireRole from "./components/RequireRole.jsx";
 import CartLoader from "./components/CartLoader.jsx";
+import { NoIndex, usePageSeo } from "./seo.js";
 
 const SIDEBAR_KEY = "yencon.sidebarCollapsed";
 
@@ -40,6 +41,7 @@ function AuthTransitionOverlay() {
 }
 
 function NotFound() {
+  usePageSeo({ noindex: true });
   return (
     <main className="wrap empty">
       <h1>Page not found</h1>
@@ -87,25 +89,27 @@ function AppShell() {
             <Route path="/search" element={<Search />} />
             <Route path="/product/:id" element={<Product />} />
             <Route path="/vendor/:id" element={<Vendor />} />
-            <Route path="/saved" element={<Saved />} />
-            <Route path="/notifications" element={<RequireRole roles={["customer", "vendor", "admin"]}><Notifications /></RequireRole>} />
+            <Route path="/saved" element={<NoIndex><Saved /></NoIndex>} />
+            <Route path="/notifications" element={<NoIndex><RequireRole roles={["customer", "vendor", "admin"]}><Notifications /></RequireRole></NoIndex>} />
             <Route path="/support" element={<Support />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/category/:name" element={<Category />} />
             <Route path="/ads" element={<Ads />} />
             <Route path="/sell" element={<Sell />} />
-            <Route path="/account" element={<Account />} />
-            <Route path="/account/password" element={<RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole>} />
-            <Route path="/login" element={<Auth mode="login" />} />
-            <Route path="/signup" element={<Auth mode="signup" />} />
-            <Route path="/forgot-password" element={<ForgotPassword />} />
-            <Route path="/reset-password" element={<ResetPassword />} />
+            <Route path="/account" element={<NoIndex><Account /></NoIndex>} />
+            <Route path="/account/password" element={<NoIndex><RequireRole roles={["customer", "vendor", "admin"]}><AccountPassword /></RequireRole></NoIndex>} />
+            <Route path="/login" element={<NoIndex><Auth mode="login" /></NoIndex>} />
+            <Route path="/signup" element={<NoIndex><Auth mode="signup" /></NoIndex>} />
+            <Route path="/forgot-password" element={<NoIndex><ForgotPassword /></NoIndex>} />
+            <Route path="/reset-password" element={<NoIndex><ResetPassword /></NoIndex>} />
             <Route
               path="/dashboard"
               element={
-                <RequireRole roles={["vendor"]} fallback="/sell">
-                  <DashboardLayout onShopLoaded={setVendorShopId} />
-                </RequireRole>
+                <NoIndex>
+                  <RequireRole roles={["vendor"]} fallback="/sell">
+                    <DashboardLayout onShopLoaded={setVendorShopId} />
+                  </RequireRole>
+                </NoIndex>
               }
             >
               <Route index element={<DashOverview />} />

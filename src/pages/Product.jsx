@@ -7,6 +7,7 @@ import { useFetch } from "../useFetch.js";
 import { Icon } from "../icons.jsx";
 import SaveButton from "../components/SaveButton.jsx";
 import ShareButton from "../components/ShareButton.jsx";
+import { usePageSeo } from "../seo.js";
 
 export default function Product() {
   const { id } = useParams();
@@ -15,6 +16,19 @@ export default function Product() {
   const related = useFetch(product ? `/products?category=${encodeURIComponent(product.category)}&limit=5` : null);
   const [pic, setPic] = useState(0);
   useEffect(() => setPic(0), [id]);
+
+  const productReady = !loading && !error && Boolean(product);
+  const seoPrice = productReady ? naira(product.price) : "";
+  const seoShop = productReady ? product.vendor?.shop || "" : "";
+  const seoTown = productReady ? product.vendor?.town?.trim() || "" : "";
+  usePageSeo(
+    productReady
+      ? {
+          title: `${product.title} - ${seoPrice}${seoShop ? ` | ${seoShop}` : ""} | Yen Con`,
+          description: `Buy ${product.title} for ${seoPrice}${seoShop ? ` from ${seoShop}` : ""}${seoTown ? ` in ${seoTown}` : ""}, Bayelsa State on Yen Con.`,
+        }
+      : { noindex: !loading && (Boolean(error) || !product) }
+  );
 
   if (loading) return <ProductDetailSkeleton />;
   if (error || !product) {
