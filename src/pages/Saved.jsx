@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import { ProductGridSkeleton } from "../components/Skeletons.jsx";
 import { api } from "../api.js";
@@ -25,7 +26,10 @@ export default function Saved() {
 
   return (
     <main className="wrap page-pad saved-page">
-      <h1>Saved items</h1>
+      <div className="inline-page-head">
+        <BackButton />
+        <h1>Saved items</h1>
+      </div>
       <p className="meta saved-sub">
         {!ready || items === null
           ? "Loading your saved items…"

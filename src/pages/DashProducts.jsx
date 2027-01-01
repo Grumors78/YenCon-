@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link, useOutletContext } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import { api } from "../api.js";
 import { Icon } from "../icons.jsx";
 import { naira, colorFor, thumb } from "../lib.js";
@@ -47,13 +48,16 @@ export default function DashProducts() {
     <>
       <div className="dash-topbar-row">
         <div className="dash-head">
-          <h1>My products</h1>
-          <p className="meta num">
+          <div className="inline-page-head">
+            <BackButton />
+            <h1>My products</h1>
+          </div>
+          <p className="meta num dash-sub">
             {items.length} {items.length === 1 ? "product" : "products"} · {soldOutCount} sold out
           </p>
         </div>
         <Link className="btn dash-primary-cta" to="/dashboard/products/new">
-          <Icon name="plus" size={18} /> Add product
+          Add product
         </Link>
       </div>
 
@@ -99,6 +103,10 @@ export default function DashProducts() {
                     <span className={`status ${statusClass}`}>{statusLabel}</span>
                   </div>
                   <div className="row-actions">
+                    <Link className="act-pill" to={`/dashboard/products/${p.id}/edit`}>Edit</Link>
+                    <button type="button" className="act-pill" onClick={() => toggleSold(p)}>
+                      {p.soldOut ? "Back in stock" : "Mark sold out"}
+                    </button>
                     <ShareButton
                       type="product"
                       id={p.id}
@@ -108,10 +116,6 @@ export default function DashProducts() {
                       className="act-pill act-share"
                       size={14}
                     />
-                    <Link className="act-pill" to={`/dashboard/products/${p.id}/edit`}>Edit</Link>
-                    <button type="button" className="act-pill" onClick={() => toggleSold(p)}>
-                      {p.soldOut ? "Back in stock" : "Mark sold out"}
-                    </button>
                     <button
                       type="button"
                       className="act-trash"

@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import { api, uploadImage } from "../api.js";
 import { Icon } from "../icons.jsx";
 import {
@@ -125,8 +126,11 @@ export default function DashAddProduct() {
   return (
     <>
       <div className="dash-head">
-        <h1>{editing ? "Edit product" : "Add a product"}</h1>
-        <p className="meta">Clear photos and a good description help you sell faster.</p>
+        <div className="inline-page-head">
+          <BackButton />
+          <h1>{editing ? "Edit product" : "Add a product"}</h1>
+        </div>
+        <p className="meta dash-sub">Clear photos and a good description help you sell faster.</p>
       </div>
 
       <form className="form form-grid-2" onSubmit={onSubmit}>
@@ -171,23 +175,6 @@ export default function DashAddProduct() {
               ))}
             </div>
             <span className="field-hint">Add 1 to {MAX_PHOTOS} photos. The first one is the cover.</span>
-          </div>
-
-          <div className="toggle-row">
-            <div>
-              <strong>Available to order</strong>
-              <span className="field-hint">Turn off if it is sold out.</span>
-            </div>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={available}
-              aria-label="Available to order"
-              className={"switch" + (available ? " on" : "")}
-              onClick={() => setAvailable((v) => !v)}
-            >
-              <span className="switch-thumb" />
-            </button>
           </div>
         </div>
 
@@ -294,6 +281,23 @@ export default function DashAddProduct() {
             />
             <span className="field-hint">{descLen}/1000 characters (minimum 20)</span>
           </label>
+
+          <div className="toggle-row">
+            <div>
+              <strong>Available to order</strong>
+              <span className="field-hint">Turn off if it is sold out.</span>
+            </div>
+            <button
+              type="button"
+              role="switch"
+              aria-checked={available}
+              aria-label="Available to order"
+              className={"switch" + (available ? " on" : "")}
+              onClick={() => setAvailable((v) => !v)}
+            >
+              <span className="switch-thumb" />
+            </button>
+          </div>
 
           {error && <p className="form-error" role="alert">{error}</p>}
 

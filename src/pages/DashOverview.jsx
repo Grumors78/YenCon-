@@ -1,4 +1,5 @@
 import { Link, useOutletContext } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import { Icon } from "../icons.jsx";
 import { naira, colorFor, thumb } from "../lib.js";
 import ShareButton, { ShareLinkBox } from "../components/ShareButton.jsx";
@@ -27,11 +28,14 @@ export default function DashOverview() {
     <>
       <div className="dash-topbar-row">
         <div className="dash-head">
-          <h1>Seller dashboard</h1>
-          <p className="meta">{shop.shop}{shop.verified ? " · Verified" : ""}</p>
+          <div className="inline-page-head">
+            <BackButton />
+            <h1>Seller dashboard</h1>
+          </div>
+          <p className="meta dash-sub">{shop.shop}{shop.verified ? " · Verified" : ""}</p>
         </div>
         <Link className="btn dash-primary-cta" to="/dashboard/products/new">
-          <Icon name="plus" size={18} /> Add a product
+          Add a product
         </Link>
       </div>
 
@@ -66,16 +70,8 @@ export default function DashOverview() {
         </div>
       </div>
 
-      <ShareLinkBox
-        type="shop"
-        id={shop.id}
-        title={shop.shop}
-        description="Share this link on WhatsApp or social media so buyers can jump straight to your shop."
-        previewTo={`/vendor/${shop.id}`}
-      />
-
       <section className="top-products">
-        <h2 className="section-title">Recent products</h2>
+        <h2 className="section-title">Top products</h2>
         {recentProducts.length === 0 ? (
           <div className="dash-empty-card">
             <p className="meta">Your products will appear here once you list items.</p>
@@ -117,6 +113,14 @@ export default function DashOverview() {
           </ul>
         )}
       </section>
+
+      <ShareLinkBox
+        type="shop"
+        id={shop.id}
+        title={shop.shop}
+        description="Share this link on WhatsApp or social media so buyers can jump straight to your shop."
+        previewTo={`/vendor/${shop.id}`}
+      />
     </>
   );
 }

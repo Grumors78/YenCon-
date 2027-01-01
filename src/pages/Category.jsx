@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
+import BackButton from "../components/BackButton.jsx";
 import ProductCard from "../components/ProductCard.jsx";
 import { ProductGridSkeleton } from "../components/Skeletons.jsx";
-import { CategoryIcon, Icon } from "../icons.jsx";
+import { Icon } from "../icons.jsx";
 import { categories, towns } from "../lib.js";
 import { useFetch } from "../useFetch.js";
 
@@ -33,10 +34,8 @@ export default function Category() {
 
   return (
     <main className="wrap page-pad">
-      <div className="cat-head">
-        <span className="cat-ic sm">
-          <CategoryIcon name={name} />
-        </span>
+      <div className="inline-page-head cat-head">
+        <BackButton />
         <h1>{name}</h1>
       </div>
 

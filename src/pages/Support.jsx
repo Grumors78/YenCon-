@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { api } from "../api.js";
+import BackButton from "../components/BackButton.jsx";
 import { Icon } from "../icons.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { SUPPORT_TOPICS, supportWhatsAppLink } from "../support.js";
@@ -51,7 +52,10 @@ export default function Support() {
   return (
     <main className="wrap support">
       <div className="dash-head support-head">
-        <h1>Help &amp; support</h1>
+        <div className="inline-page-head">
+          <BackButton />
+          <h1>Help &amp; support</h1>
+        </div>
         <p className="meta">Reach the Yen Con team on WhatsApp or send us an email message.</p>
       </div>
 

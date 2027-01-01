@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { api } from "../api.js";
+import BackButton from "../components/BackButton.jsx";
 import { Icon, NotificationIcon } from "../icons.jsx";
 import { timeAgo } from "../lib.js";
 import { useNotifications } from "../context/NotificationsContext.jsx";
@@ -54,7 +55,10 @@ export default function Notifications() {
   return (
     <main className="wrap page-pad notes-page">
       <div className="notes-head">
-        <h1>Notifications</h1>
+        <div className="inline-page-head">
+          <BackButton />
+          <h1>Notifications</h1>
+        </div>
         {items && items.length > 0 && (
           <div className="notes-actions">
             {hasUnread && <button type="button" className="chip" onClick={markAll}>Mark all as read</button>}

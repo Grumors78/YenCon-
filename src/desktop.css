@@ -51,7 +51,7 @@
 
 .notes-head {
   display: grid;
-  gap: 4px;
+  gap: 10px;
 }
 
 .section-head {
@@ -72,7 +72,7 @@
 .form-actions-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  gap: 10px;
 }
 
 .profile-grid,
@@ -98,6 +98,7 @@
 
   .header.home-header,
   .header.inner-page-header,
+  .inline-page-head .back-btn,
   .tabbar,
   .dash-nav,
   .mobile-row-meta,
@@ -420,7 +421,9 @@
   }
 
   .page-pad,
-  .detail {
+  .detail,
+  .page-pad.saved-page,
+  .page-pad:has(> .inline-page-head) {
     padding-top: 24px;
     padding-bottom: 48px;
   }
@@ -662,6 +665,7 @@
   /* ---- Desktop Categories Page ---- */
   .categories-page > h1,
   .saved-page > h1,
+  .saved-page .inline-page-head h1,
   .ads-page h1,
   .support-head h1,
   .notes-head h1,
@@ -1015,6 +1019,29 @@
     padding: 16px 20px;
   }
 
+  .profile-head.sheet-profile-head {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .sheet-menu-group {
+    gap: 10px;
+  }
+
+  .sheet-menu-title {
+    margin: 0 4px;
+  }
+
+  .menu.sheet-menu {
+    border-radius: 18px;
+  }
+
+  .menu.sheet-menu a,
+  .menu.sheet-logout-card button.danger,
+  .menu.dt-logout-card button.danger {
+    padding: 16px 20px;
+  }
+
   .menu.menu-pills a,
   .menu.menu-pills button {
     padding: 15px 18px;
@@ -1023,6 +1050,7 @@
   /* ---- Notifications ---- */
   .notes-page {
     max-width: 860px;
+    padding-top: 24px;
   }
 
   .notes-head {
@@ -1416,7 +1444,8 @@
     gap: 28px;
   }
 
-  .profile-head {
+  .profile-head,
+  .profile-head.sheet-profile-head {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -1483,7 +1512,10 @@
   }
 
   .page-pad,
-  .detail {
+  .detail,
+  .page-pad.saved-page,
+  .page-pad:has(> .inline-page-head),
+  .notes-page {
     padding-top: 28px;
   }
 }

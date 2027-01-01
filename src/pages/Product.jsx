@@ -61,16 +61,22 @@ export default function Product() {
           )}
         </div>
         <div className="detail-info">
-          <div className="tags">
-            <span className="pill">{product.category}</span>
-            {product.subcategory?.trim() && <span className="pill pill-muted">{product.subcategory}</span>}
-            {product.soldOut ? <span className="pill bad">Sold out</span> : <span className="pill ok">In stock</span>}
-          </div>
           <h1>{product.title}</h1>
           <div className="price-row">
             <p className="price big num">{naira(product.price)}</p>
             {product.priceType === "negotiable" && <span className="price-note">Negotiable</span>}
           </div>
+          <div className="tags">
+            <span className="pill">{product.category}</span>
+            {product.subcategory?.trim() && <span className="pill pill-muted">{product.subcategory}</span>}
+            {product.soldOut ? <span className="pill bad">Sold out</span> : <span className="pill ok">In stock</span>}
+          </div>
+          {product.description && (
+            <section className="about">
+              <h2>About this item</h2>
+              <p>{product.description}</p>
+            </section>
+          )}
           {specs.length > 0 && (
             <dl className="detail-specs">
               {specs.map(([label, val]) => (
@@ -81,17 +87,11 @@ export default function Product() {
               ))}
             </dl>
           )}
-          {product.description && (
-            <section className="about">
-              <h2>About this item</h2>
-              <p>{product.description}</p>
-            </section>
-          )}
           <div className="shop-card">
             <Link to={`/vendor/${v.id}`} className="shop-card-main">
               {v.logo ? <img className="logo-preview" src={thumb(v.logo, 120)} alt="" /> : <div className="shop-logo" aria-hidden="true">{v.shop[0]}</div>}
               <span className="shop-card-text">
-                <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Tier 1</span>}</span>
+                <span className="shop-card-name">{v.shop}{v.verified && <span className="vtag"><Icon name="check" size={13} /> Verified</span>}</span>
                 {shopLocation && <span className="meta loc"><Icon name="pin" size={13} /> {shopLocation}</span>}
               </span>
               <span className="chev"><Icon name="right" size={20} /></span>
