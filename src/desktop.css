@@ -322,7 +322,7 @@
     justify-content: space-between;
     gap: 16px;
     height: 64px;
-    padding: 0 36px;
+    padding: 0 24px;
     background: #fff;
     border-bottom: 1px solid #e6e9f2;
     flex: none;
@@ -416,12 +416,12 @@
   /* ---- Global Wide Container ---- */
   .wrap {
     max-width: 1280px;
-    padding: 0 36px;
+    padding: 0 24px;
   }
 
   .page-pad,
   .detail {
-    padding-top: 28px;
+    padding-top: 24px;
     padding-bottom: 48px;
   }
 
@@ -439,12 +439,13 @@
 
   .hero-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-columns: minmax(0, 1fr) 188px;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
+    width: calc(100% - 48px);
     max-width: calc(1280px - 72px);
     margin: 0 auto;
-    padding: 36px 46px;
+    padding: 32px 32px;
     border-radius: 22px;
     background: linear-gradient(108deg, #2134e0 0%, #2b3ee6 56%, #2f43eb 100%);
     box-shadow: 0 12px 32px rgba(34, 52, 224, 0.14);
@@ -456,7 +457,7 @@
 
   .hero h1 {
     font-family: var(--font-head);
-    font-size: clamp(2rem, 3.1vw, 2.75rem);
+    font-size: clamp(1.85rem, 2.9vw, 2.75rem);
     font-weight: 700;
     line-height: 1.15;
     max-width: 18ch;
@@ -468,20 +469,22 @@
     font-size: 0.94rem;
     line-height: 1.5;
     color: #e6eaff;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
     max-width: 52ch;
   }
 
   .search {
     display: flex;
     align-items: center;
-    gap: 12px;
+    flex-wrap: wrap;
+    gap: 10px 12px;
     max-width: 580px;
     grid-template-columns: none;
   }
 
   .search-field {
-    flex: 1;
+    flex: 1 1 220px;
+    min-width: 0;
     height: 48px;
     padding: 0 16px;
     border-radius: 12px;
@@ -508,8 +511,8 @@
 
   .hero-bag-art {
     place-items: center;
-    width: 240px;
-    height: 240px;
+    width: 188px;
+    height: 188px;
     justify-self: end;
   }
 
@@ -592,10 +595,10 @@
     gap: 9px;
   }
 
-  /* ---- 4-Column Product Grid & Cards ---- */
+  /* ---- Responsive Product Grid (3 cols at 960–1199px, 4 cols at >=1200px) ---- */
   .grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 20px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
     padding-bottom: 40px;
   }
 
@@ -667,8 +670,8 @@
   }
 
   .cat-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 18px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
     margin-top: 22px;
   }
 
@@ -712,24 +715,22 @@
     margin-bottom: 20px;
   }
 
-  /* ---- Product Detail (2-Column Sticky Split) ---- */
+  /* ---- Product Detail (2-Column Sticky Split when room allows) ---- */
   .detail-grid {
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    gap: 32px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
     align-items: start;
     margin-bottom: 36px;
   }
 
   .detail-gallery {
-    position: sticky;
-    top: 88px;
     display: grid;
     gap: 14px;
   }
 
   .detail-img {
     border-radius: 22px;
-    max-height: 560px;
+    max-height: 520px;
     font-size: 6rem;
   }
 
@@ -737,17 +738,17 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 22px;
-    padding: 28px;
+    padding: 24px;
     gap: 14px;
     box-shadow: 0 4px 16px rgba(30, 34, 56, 0.04);
   }
 
   .detail-info h1 {
-    font-size: 1.8rem;
+    font-size: 1.7rem;
   }
 
   .price.big {
-    font-size: 1.7rem;
+    font-size: 1.6rem;
   }
 
   .action-bar {
@@ -756,12 +757,15 @@
     padding: 0;
     border: 0;
     background: transparent;
+    flex-wrap: wrap;
   }
 
   .action-bar .btn.wa {
+    flex: 1 1 200px;
     height: 52px;
     border-radius: 12px;
     font-size: 0.92rem;
+    padding: 0 18px;
   }
 
   .action-bar .save-btn,
@@ -779,10 +783,11 @@
   /* ---- Vendor Storefront Banner ---- */
   .shop-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
-    padding: 28px 32px;
+    gap: 20px 28px;
+    padding: 26px 28px;
     border-radius: 22px;
     margin-bottom: 28px;
     box-shadow: 0 4px 14px rgba(30, 34, 56, 0.04);
@@ -791,13 +796,16 @@
   .shop-head-main {
     display: grid;
     gap: 12px;
+    flex: 1 1 300px;
     min-width: 0;
   }
 
+  .shop-head > .shop-head-actions,
   .shop-head-actions {
     width: auto;
-    flex: none;
+    flex: 0 1 auto;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 10px;
   }
@@ -827,13 +835,15 @@
   /* ---- Ads Page Header ---- */
   .ads-header-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px 24px;
     margin-bottom: 24px;
   }
 
   .dt-ad-note {
+    flex: 1 1 300px;
     max-width: 440px;
     padding: 16px 20px;
     border-radius: 16px;
@@ -865,15 +875,20 @@
 
   .sell-hero-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 248px;
+    grid-template-columns: minmax(0, 1fr) 188px;
     align-items: center;
-    gap: 28px;
+    gap: 24px;
+    width: calc(100% - 48px);
     max-width: calc(1280px - 72px);
     margin: 0 auto;
-    padding: 40px 46px;
+    padding: 32px 32px;
     border-radius: 22px;
     background: linear-gradient(108deg, #2134e0 0%, #2b3ee6 56%, #2f43eb 100%);
     box-shadow: 0 12px 32px rgba(34, 52, 224, 0.14);
+  }
+
+  .sell-hero-copy {
+    min-width: 0;
   }
 
   .sell-ic {
@@ -884,25 +899,27 @@
   }
 
   .sell-hero h1 {
-    font-size: 2.35rem;
+    font-size: clamp(1.9rem, 2.8vw, 2.35rem);
     margin-bottom: 10px;
   }
 
   .sell-hero p {
-    font-size: 0.98rem;
-    margin-bottom: 24px;
+    font-size: 0.96rem;
+    margin-bottom: 22px;
     max-width: 48ch;
   }
 
   .sell-actions-inline {
+    flex-wrap: wrap;
     gap: 12px;
     max-width: none;
+    margin: 0;
   }
 
   .sell-actions-inline .btn {
     width: auto;
     border-radius: 12px;
-    padding: 0 24px;
+    padding: 0 22px;
     height: 48px;
   }
 
@@ -922,7 +939,8 @@
   .perks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     max-width: none;
-    gap: 18px;
+    margin: 0;
+    gap: 16px;
     padding: 0;
   }
 
@@ -949,29 +967,34 @@
   }
 
   .profile-grid {
-    grid-template-columns: 340px minmax(0, 1fr);
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     align-items: start;
   }
 
   .profile-col-side,
   .profile-col-main {
     gap: 16px;
+    min-width: 0;
   }
 
   .profile-hero-card {
-    padding: 26px;
+    padding: 24px;
     border-radius: 22px;
   }
 
   .profile-head {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     gap: 14px;
   }
 
   .profile-intro h1 {
     font-size: 1.9rem;
+  }
+
+  .profile-actions {
+    grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
   }
 
   .profile-actions .btn {
@@ -1030,8 +1053,8 @@
   }
 
   .support-grid {
-    grid-template-columns: 360px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
     align-items: start;
   }
 
@@ -1100,7 +1123,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
-    padding: 38px 40px;
+    padding: 28px 26px;
   }
 
   .auth-card .btn {
@@ -1118,7 +1141,7 @@
   /* ---- Seller Dashboard Workspace (Uses Main Left Sidebar) ---- */
   .dash {
     max-width: 1280px;
-    padding: 28px 36px 56px;
+    padding: 24px 24px 56px;
     gap: 20px;
   }
 
@@ -1174,15 +1197,16 @@
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 18px;
-    overflow: hidden;
+    overflow-x: auto;
   }
 
   .rows-table-head {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) minmax(110px, 0.9fr) minmax(110px, 0.9fr) minmax(120px, 0.9fr) auto;
+    grid-template-columns: minmax(170px, 1.8fr) minmax(88px, 0.8fr) minmax(88px, 0.8fr) minmax(92px, 0.8fr) auto;
     align-items: center;
-    gap: 16px;
-    padding: 13px 20px;
+    gap: 12px;
+    padding: 13px 16px;
+    min-width: 730px;
     background: #fafbfe;
     border-bottom: 1px solid var(--line);
     font-size: 0.74rem;
@@ -1194,19 +1218,20 @@
 
   .rows-table-head .align-right {
     text-align: right;
-    min-width: 240px;
+    min-width: 286px;
   }
 
   .rows {
     gap: 0;
+    min-width: 730px;
   }
 
   .row {
     display: grid;
-    grid-template-columns: minmax(220px, 2fr) minmax(110px, 0.9fr) minmax(110px, 0.9fr) minmax(120px, 0.9fr) auto;
+    grid-template-columns: minmax(170px, 1.8fr) minmax(88px, 0.8fr) minmax(88px, 0.8fr) minmax(92px, 0.8fr) auto;
     align-items: center;
-    gap: 16px;
-    padding: 14px 20px;
+    gap: 12px;
+    padding: 14px 16px;
     border: 0;
     border-radius: 0;
     background: transparent;
@@ -1225,7 +1250,7 @@
     display: flex;
     align-items: center;
     min-width: 0;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
   }
 
   .row-cat {
@@ -1235,7 +1260,9 @@
 
   .row-actions {
     justify-content: flex-end;
-    min-width: 310px;
+    flex-wrap: nowrap;
+    min-width: 286px;
+    gap: 6px;
   }
 
   .share-box {
@@ -1255,8 +1282,8 @@
 
   .act-pill {
     border-radius: 10px;
-    min-height: 36px;
-    padding: 6px 14px;
+    min-height: 34px;
+    padding: 5px 11px;
   }
 
   .act-trash {
@@ -1266,9 +1293,9 @@
   /* ---- 2-Column Seller Forms (Add/Edit Product & Shop Settings) ---- */
   .form.form-grid-2 {
     display: grid;
-    grid-template-columns: 320px minmax(0, 1fr);
-    gap: 32px;
-    padding: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 24px;
     border-radius: 20px;
     align-items: start;
   }
@@ -1368,11 +1395,96 @@
   }
 }
 
-/* Slightly wider screens: keep comfortable margins */
+/* Medium-to-wide desktops (>= 1120px): activate wide 2-column splits */
+@media (min-width: 1120px) {
+  .detail-grid {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 32px;
+  }
+
+  .detail-gallery {
+    position: sticky;
+    top: 88px;
+  }
+
+  .detail-info {
+    padding: 28px;
+  }
+
+  .profile-grid {
+    grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .profile-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .support-grid {
+    grid-template-columns: minmax(300px, 360px) minmax(0, 1fr);
+    gap: 24px;
+  }
+
+  .auth-split .auth-card {
+    padding: 38px 40px;
+  }
+
+  .form.form-grid-2 {
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px;
+  }
+
+  .rows-table-head,
+  .row {
+    grid-template-columns: minmax(210px, 2fr) minmax(100px, 0.9fr) minmax(100px, 0.9fr) minmax(110px, 0.9fr) auto;
+    gap: 16px;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+}
+
+/* Full desktop screens (>= 1200px): roomy gutters, 4-column grids, full hero art */
 @media (min-width: 1200px) {
+  .wrap {
+    padding: 0 36px;
+  }
+
+  .dt-topbar {
+    padding: 0 36px;
+  }
+
+  .dash {
+    padding: 28px 36px 56px;
+  }
+
   .hero-inner,
   .sell-hero-inner {
+    grid-template-columns: minmax(0, 1fr) 240px;
+    width: calc(100% - 72px);
     padding: 40px 52px;
+    gap: 28px;
+  }
+
+  .hero-bag-art {
+    width: 240px;
+    height: 240px;
+  }
+
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .cat-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .page-pad,
+  .detail {
+    padding-top: 28px;
   }
 }
 

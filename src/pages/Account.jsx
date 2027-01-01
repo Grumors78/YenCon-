@@ -90,7 +90,7 @@ export default function Account() {
       <div className="profile-intro">
         <p className="profile-eyebrow">Your account</p>
         <h1>{user.name}</h1>
-        <p className="profile-sub">{user.email || user.phone}</p>
+        <p className="profile-sub">Manage your saved items and account settings.</p>
       </div>
 
       <div className="profile-grid">
@@ -99,7 +99,7 @@ export default function Account() {
             <div className="profile-head">
               <Avatar user={user} logo={shopLogo} big />
               <div>
-                <h2 className="profile-card-name">{user.name}</h2>
+                <h2 className="profile-card-name">{ROLES[user.role]} account</h2>
                 <p className="meta">{user.email || user.phone}</p>
                 <span className="role-tag">{ROLES[user.role]}</span>
               </div>
