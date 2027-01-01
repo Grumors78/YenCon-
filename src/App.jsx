@@ -4,7 +4,6 @@ import Header from "./components/Header.jsx";
 import TabBar from "./components/TabBar.jsx";
 import DesktopSidebar from "./components/DesktopSidebar.jsx";
 import DesktopTopBar from "./components/DesktopTopBar.jsx";
-import DesktopFooter from "./components/DesktopFooter.jsx";
 import Home from "./pages/Home.jsx";
 import Product from "./pages/Product.jsx";
 import Vendor from "./pages/Vendor.jsx";
@@ -33,7 +32,6 @@ import RequireRole from "./components/RequireRole.jsx";
 import CartLoader from "./components/CartLoader.jsx";
 
 const SIDEBAR_KEY = "yencon.sidebarCollapsed";
-const AUTH_PATHS = ["/login", "/signup", "/forgot-password", "/reset-password"];
 
 function AuthTransitionOverlay() {
   const { authTransition } = useAuth();
@@ -72,8 +70,6 @@ function AppShell() {
 
   const normalized = pathname.replace(/\/+$/, "") || "/";
   const isDashboard = normalized.startsWith("/dashboard");
-  const isAuthPage = AUTH_PATHS.includes(normalized);
-  const showFooter = !isDashboard && !isAuthPage;
 
   return (
     <div className={"app-shell" + (sidebarCollapsed ? " is-collapsed" : "") + (isDashboard ? " is-dashboard" : "")}>
@@ -121,7 +117,6 @@ function AppShell() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
-        {showFooter && <DesktopFooter />}
         <TabBar />
       </div>
       <AuthTransitionOverlay />

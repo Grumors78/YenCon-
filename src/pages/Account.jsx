@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom";
 import Avatar from "../components/Avatar.jsx";
+import { Icon } from "../icons.jsx";
 import { useAuth } from "../context/AuthContext.jsx";
 import { useSaved } from "../context/SavedContext.jsx";
 import { useNotifications } from "../context/NotificationsContext.jsx";
@@ -19,30 +20,65 @@ export default function Account() {
   if (!user) {
     return (
       <main className="wrap profile">
+        <div className="profile-intro">
+          <p className="profile-eyebrow">Your account</p>
+          <h1>Welcome to Yen Con</h1>
+          <p className="profile-sub">Log in or create an account.</p>
+        </div>
+
         <div className="profile-grid">
           <div className="profile-col-side">
-            <div className="profile-head">
-              <Avatar big />
-              <div>
-                <h1>Welcome to Yen Con</h1>
-                <p className="meta">Log in or create an account.</p>
+            <section className="profile-hero-card">
+              <div className="profile-hero-copy">
+                <h2>Make Yen Con yours</h2>
+                <p className="meta">Save products and return to the listings you like.</p>
               </div>
-            </div>
-            <div className="profile-actions">
-              <Link className="btn" to="/login">Log in</Link>
-              <Link className="btn ghost" to="/signup">Create account</Link>
-            </div>
+              <div className="profile-actions">
+                <Link className="btn" to="/login">Log in</Link>
+                <Link className="btn ghost profile-secondary-btn" to="/signup">Create account</Link>
+              </div>
+            </section>
           </div>
+
           <div className="profile-col-main">
-            <h2 className="menu-title">Account</h2>
-            <ul className="menu">
-              <li><Link to="/saved">{savedLabel}</Link></li>
-              <li><Link to="/support">Help &amp; support</Link></li>
-            </ul>
-            <h2 className="menu-title">Sell</h2>
-            <ul className="menu">
-              <li><Link to="/sell">Sell on Yen Con</Link></li>
-            </ul>
+            <section className="menu-card">
+              <h2 className="menu-title">Account</h2>
+              <ul className="menu menu-pills">
+                <li>
+                  <Link to="/saved">
+                    <span className="menu-row-lead">
+                      <Icon name="heart" size={18} className="menu-ic" />
+                      <span>{savedLabel}</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/support">
+                    <span className="menu-row-lead">
+                      <Icon name="chat" size={18} className="menu-ic" />
+                      <span>Help &amp; support</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+              </ul>
+            </section>
+
+            <section className="menu-card">
+              <h2 className="menu-title">Sell</h2>
+              <ul className="menu menu-pills">
+                <li>
+                  <Link to="/sell">
+                    <span className="menu-row-lead">
+                      <Icon name="store" size={18} className="menu-ic" />
+                      <span>Sell on Yen Con</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+              </ul>
+            </section>
           </div>
         </div>
       </main>
@@ -51,83 +87,166 @@ export default function Account() {
 
   return (
     <main className="wrap profile">
+      <div className="profile-intro">
+        <p className="profile-eyebrow">Your account</p>
+        <h1>{user.name}</h1>
+        <p className="profile-sub">{user.email || user.phone}</p>
+      </div>
+
       <div className="profile-grid">
         <div className="profile-col-side">
-          <div className="profile-head">
-            <Avatar user={user} logo={shopLogo} big />
-            <div>
-              <h1>{user.name}</h1>
-              <p className="meta">{user.email || user.phone}</p>
-              <span className="role-tag">{ROLES[user.role]}</span>
+          <section className="profile-hero-card is-signed-in">
+            <div className="profile-head">
+              <Avatar user={user} logo={shopLogo} big />
+              <div>
+                <h2 className="profile-card-name">{user.name}</h2>
+                <p className="meta">{user.email || user.phone}</p>
+                <span className="role-tag">{ROLES[user.role]}</span>
+              </div>
             </div>
-          </div>
-          <ul className="menu menu-danger dt-logout-card">
-            <li>
-              <button
-                type="button"
-                className="danger"
-                onClick={() => {
-                  logout();
-                  navigate("/");
-                }}
-              >
-                Log out
-              </button>
-            </li>
-          </ul>
+          </section>
+
+          <section className="menu-card dt-logout-card">
+            <ul className="menu menu-pills menu-danger">
+              <li>
+                <button
+                  type="button"
+                  className="danger"
+                  onClick={() => {
+                    logout();
+                    navigate("/");
+                  }}
+                >
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </section>
         </div>
 
         <div className="profile-col-main">
-          <h2 className="menu-title">Account</h2>
-          <ul className="menu">
-            <li>
-              <Link to="/notifications">
-                <span>
-                  Notifications
-                  {unread > 0 && <span className="badge num">{unread > 99 ? "99+" : unread}</span>}
-                </span>
-              </Link>
-            </li>
-            <li><Link to="/saved">{savedLabel}</Link></li>
-            <li><Link to="/support">Help &amp; support</Link></li>
-            <li><Link to="/account/password">Change password</Link></li>
-          </ul>
+          <section className="menu-card">
+            <h2 className="menu-title">Account</h2>
+            <ul className="menu menu-pills">
+              <li>
+                <Link to="/notifications">
+                  <span className="menu-row-lead">
+                    <Icon name="bell" size={18} className="menu-ic" />
+                    <span>
+                      Notifications
+                      {unread > 0 && <span className="badge num">{unread > 99 ? "99+" : unread}</span>}
+                    </span>
+                  </span>
+                  <Icon name="arrowRight" size={18} className="menu-arrow" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/saved">
+                  <span className="menu-row-lead">
+                    <Icon name="heart" size={18} className="menu-ic" />
+                    <span>{savedLabel}</span>
+                  </span>
+                  <Icon name="arrowRight" size={18} className="menu-arrow" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/support">
+                  <span className="menu-row-lead">
+                    <Icon name="chat" size={18} className="menu-ic" />
+                    <span>Help &amp; support</span>
+                  </span>
+                  <Icon name="arrowRight" size={18} className="menu-arrow" />
+                </Link>
+              </li>
+              <li>
+                <Link to="/account/password">
+                  <span className="menu-row-lead">
+                    <Icon name="shield" size={18} className="menu-ic" />
+                    <span>Change password</span>
+                  </span>
+                  <Icon name="arrowRight" size={18} className="menu-arrow" />
+                </Link>
+              </li>
+            </ul>
+          </section>
 
           {user.role === "vendor" && (
-            <>
+            <section className="menu-card">
               <h2 className="menu-title">Your shop</h2>
-              <ul className="menu">
-                <li><Link to="/dashboard">Seller dashboard</Link></li>
-                <li><Link to="/dashboard/products/new">Add a product</Link></li>
-                <li><Link to="/dashboard/products">My products</Link></li>
-                <li><Link to="/dashboard/profile">Shop settings</Link></li>
+              <ul className="menu menu-pills">
+                <li>
+                  <Link to="/dashboard">
+                    <span className="menu-row-lead">
+                      <Icon name="store" size={18} className="menu-ic" />
+                      <span>Seller dashboard</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/products/new">
+                    <span className="menu-row-lead">
+                      <Icon name="plus" size={18} className="menu-ic" />
+                      <span>Add a product</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/products">
+                    <span className="menu-row-lead">
+                      <Icon name="box" size={18} className="menu-ic" />
+                      <span>My products</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/dashboard/profile">
+                    <span className="menu-row-lead">
+                      <Icon name="profile" size={18} className="menu-ic" />
+                      <span>Shop settings</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
               </ul>
-            </>
+            </section>
           )}
 
           {user.role === "customer" && (
-            <>
+            <section className="menu-card">
               <h2 className="menu-title">Sell</h2>
-              <ul className="menu">
-                <li><Link to="/sell">Start selling</Link></li>
+              <ul className="menu menu-pills">
+                <li>
+                  <Link to="/sell">
+                    <span className="menu-row-lead">
+                      <Icon name="store" size={18} className="menu-ic" />
+                      <span>Start selling</span>
+                    </span>
+                    <Icon name="arrowRight" size={18} className="menu-arrow" />
+                  </Link>
+                </li>
               </ul>
-            </>
+            </section>
           )}
 
-          <ul className="menu menu-danger mobile-logout-card">
-            <li>
-              <button
-                type="button"
-                className="danger"
-                onClick={() => {
-                  logout();
-                  navigate("/");
-                }}
-              >
-                Log out
-              </button>
-            </li>
-          </ul>
+          <section className="menu-card mobile-logout-card">
+            <ul className="menu menu-pills menu-danger">
+              <li>
+                <button
+                  type="button"
+                  className="danger"
+                  onClick={() => {
+                    logout();
+                    navigate("/");
+                  }}
+                >
+                  Log out
+                </button>
+              </li>
+            </ul>
+          </section>
         </div>
       </div>
     </main>
